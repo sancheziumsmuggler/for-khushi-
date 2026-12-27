@@ -1,0 +1,421 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Khushi — Until June 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cocoa: {
+              950: '#1D1411',
+              900: '#2A1D19',
+              800: '#3D2A24',
+              700: '#593F36',
+              500: '#8A675B',
+              200: '#E8DBD6',
+            },
+            blush: {
+              50: '#FDF7F5',
+              100: '#F9EBE7',
+              200: '#F2D5CD',
+              300: '#E6B2A6',
+              400: '#D68C7F',
+              500: '#C46D61',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDF7F5;
+      color: #2A1D19;
+      overflow-x: hidden;
+    }
+
+    /* Samsung-style smooth scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(42px) scale(0.97);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Soft glass card */
+    .glass-warm {
+      background: rgba(255, 250, 248, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(196, 109, 97, 0.18);
+    }
+
+    /* Smooth Tab Page Transitions */
+    .tab-panel {
+      display: none;
+      animation: tabSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tab-panel.active-tab {
+      display: block;
+    }
+    @keyframes tabSlideIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Festival Floating Particles */
+    @keyframes floatDown {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+    .festival-particle {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatDown linear infinite;
+    }
+
+    /* Fullscreen festival page transition */
+    #festivalOverlay {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #festivalOverlay.hidden-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(30px) scale(0.98);
+    }
+    #festivalOverlay.show-overlay {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9EBE7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D68C7F;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-cocoa-950">
+
+  <!-- Top Sticky Minimal Nav -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-blush-50/85 backdrop-blur-md border-b border-blush-200/60">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <button onclick="switchTab('reasons')" class="font-serif text-lg font-semibold text-cocoa-900 tracking-tight shrink-0">
+        P &amp; K <span class="text-blush-500">•</span>
+      </button>
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+        <button data-tab="reasons" onclick="switchTab('reasons')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-cocoa-900 text-blush-50">
+          13 Reasons
+        </button>
+        <button data-tab="study" onclick="switchTab('study')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-cocoa-700 hover:bg-blush-100">
+          Study
+        </button>
+        <button data-tab="openwhen" onclick="switchTab('openwhen')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-cocoa-700 hover:bg-blush-100 whitespace-nowrap">
+          Open When
+        </button>
+        <button data-tab="dates" onclick="switchTab('dates')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-cocoa-700 hover:bg-blush-100 whitespace-nowrap">
+          Dates
+        </button>
+        <button data-tab="valentine" onclick="switchTab('valentine')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-rose-600 bg-pink-100/80 hover:bg-pink-200/80 whitespace-nowrap">
+          Feb 7-14 💕
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO HEADER -->
+  <section id="hero" class="relative pt-24 pb-8 px-5 overflow-hidden text-center">
+    <div class="absolute -top-24 -left-24 w-72 h-72 bg-blush-200/50 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-0 -right-24 w-72 h-72 bg-cocoa-200/60 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative z-10 max-w-2xl mx-auto">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-blush-500 font-semibold mb-2">
+        Khadakwasla &rarr; Hyderabad
+      </p>
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-cocoa-950 leading-tight mb-2">
+        Hey babygirl, <span class="italic text-blush-500">I'm right here.</span>
+      </h1>
+      <p class="text-cocoa-700 text-xs sm:text-sm max-w-lg mx-auto">
+        Switch tabs above to jump straight to what you need. Counting down till <strong class="text-cocoa-950">June 1</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 1: 13 REASONS I LOVE YOU -->
+  <section id="tab-reasons" class="tab-panel active-tab py-6 pb-20 px-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-blush-500 font-semibold mb-2">Part One</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-cocoa-950 mb-2">
+          13 Reasons I Love You
+        </h2>
+        <p class="text-cocoa-700 text-xs sm:text-sm">
+          Tap any card to watch my video. Watch one a day or binge them all when you miss me.
+        </p>
+      </div>
+
+      <div id="reasonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STUDY WITH ME + 3 LABELED AUDIOS -->
+  <section id="tab-study" class="tab-panel py-6 pb-20 px-5">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-blush-500 font-semibold mb-2">Part Two</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-cocoa-950 mb-2">
+          Study With Me
+        </h2>
+        <p class="text-cocoa-700 text-xs sm:text-sm">
+          Pick your timer mode, lock in, and play my voice notes whenever you need a boost.
+        </p>
+      </div>
+
+      <!-- Dual Mode Timer Card -->
+      <div class="glass-warm rounded-3xl p-6 sm:p-10 shadow-xl shadow-cocoa-900/5 mb-12">
+        <!-- Mode Toggle -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+          <button id="modePomoBtn" onclick="switchStudyMode('pomodoro')"
+            class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cocoa-900 text-blush-50 shadow-sm">
+            Pomodoro
+          </button>
+          <button id="modeEndlessBtn" onclick="switchStudyMode('endless')"
+            class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-blush-100 text-cocoa-800 hover:bg-blush-200">
+            Endless Timer
+          </button>
+        </div>
+
+        <!-- Pomodoro Preset Buttons -->
+        <div id="pomoPresets" class="flex items-center justify-center gap-2 mb-6">
+          <button onclick="setPomodoroMinutes(25)" class="pomo-preset px-4 py-1.5 rounded-full text-xs font-medium bg-blush-200 text-cocoa-950">25 min</button>
+          <button onclick="setPomodoroMinutes(50)" class="pomo-preset px-4 py-1.5 rounded-full text-xs font-medium bg-white/80 text-cocoa-700 hover:bg-blush-100">50 min</button>
+          <button onclick="setPomodoroMinutes(5)" class="pomo-preset px-4 py-1.5 rounded-full text-xs font-medium bg-white/80 text-cocoa-700 hover:bg-blush-100">5 min break</button>
+        </div>
+
+        <!-- Mode Label -->
+        <p id="timerModeLabel" class="text-center text-xs uppercase tracking-[0.2em] text-blush-500 font-semibold mb-2">
+          Focus Session
+        </p>
+
+        <!-- Clock Display -->
+        <div id="timerDisplay" class="font-serif text-6xl sm:text-7xl font-semibold text-cocoa-950 text-center tracking-tight tabular-nums my-4">
+          25:00
+        </div>
+        <p id="timerSubtext" class="text-center text-sm text-cocoa-700 mb-8">
+          No distractions, future doctor. I'm cheering for you.
+        </p>
+
+        <!-- Controls -->
+        <div class="flex items-center justify-center gap-3">
+          <button id="startPauseBtn" onclick="toggleTimer()"
+            class="px-8 py-3.5 rounded-full bg-blush-500 text-white text-sm font-semibold shadow-md shadow-blush-500/25 hover:bg-blush-400 active:scale-95 transition-all">
+            Start
+          </button>
+          <button onclick="resetTimer()"
+            class="px-6 py-3.5 rounded-full border border-cocoa-500/25 bg-white text-cocoa-800 text-sm font-medium hover:bg-blush-100 active:scale-95 transition-all">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Labeled Audio Motivation Slots -->
+      <div class="text-center mb-6">
+        <h3 class="font-serif text-2xl font-semibold text-cocoa-950">Need me right now?</h3>
+        <p class="text-xs sm:text-sm text-cocoa-700 mt-1">Read the note that matches how your day feels.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Note 1 -->
+        <div class="glass-warm rounded-2xl p-5 flex flex-col justify-between shadow-md shadow-cocoa-900/5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blush-200/80 text-cocoa-900 text-[11px] font-semibold mb-3">
+              Read before you start
+            </span>
+            <h4 class="font-serif text-lg font-semibold text-cocoa-950 mb-2">Lock In With Me</h4>
+            <p class="text-xs text-cocoa-800 leading-relaxed">
+              Put the phone face down, take one deep breath, and open that chapter. Even though I'm in Khadakwasla, I'm grinding right beside you. Let's make ourselves proud today.
+            </p>
+          </div>
+        </div>
+
+        <!-- Note 2 -->
+        <div class="glass-warm rounded-2xl p-5 flex flex-col justify-between shadow-md shadow-cocoa-900/5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cocoa-200 text-cocoa-900 text-[11px] font-semibold mb-3">
+              Read when you're stressed
+            </span>
+            <h4 class="font-serif text-lg font-semibold text-cocoa-950 mb-2">Breathe, My Love</h4>
+            <p class="text-xs text-cocoa-800 leading-relaxed">
+              Drink some water right now. One tough mock test or one overwhelming day doesn't erase how brilliant you are. You've got this, future doctor—I'm always in your corner.
+            </p>
+          </div>
+        </div>
+
+        <!-- Note 3 -->
+        <div class="glass-warm rounded-2xl p-5 flex flex-col justify-between shadow-md shadow-cocoa-900/5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blush-200/80 text-cocoa-900 text-[11px] font-semibold mb-3">
+              Read after you finish
+            </span>
+            <h4 class="font-serif text-lg font-semibold text-cocoa-950 mb-2">I'm So Proud of You</h4>
+            <p class="text-xs text-cocoa-800 leading-relaxed">
+              You showed up today even when you were tired and missing me. That takes real guts. Rest up, smile a little, and save me all your stories for June 1.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: OPEN WHEN... COMFORT ENVELOPES -->
+  <section id="tab-openwhen" class="tab-panel py-6 pb-20 px-5">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-blush-500 font-semibold mb-2">Part Three</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-cocoa-950 mb-2">
+          Open When...
+        </h2>
+        <p class="text-cocoa-700 text-xs sm:text-sm">
+          Ten little letters for every single moment you need me while my phone is locked away.
+        </p>
+      </div>
+
+      <div id="openWhenGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DATE-ONLY FESTIVAL & MILESTONE VAULT -->
+  <section id="tab-dates" class="tab-panel py-10 pb-20 px-5 bg-cocoa-950 text-blush-50 rounded-t-[2.5rem] min-h-[70vh]">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <p class="text-xs uppercase tracking-[0.25em] text-blush-300 font-semibold mb-2">Part Four</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-blush-50 mb-3">
+          Open on the Date
+        </h2>
+        <p class="text-cocoa-200 text-xs sm:text-sm leading-relaxed">
+          Just dates. No spoilers. Tap a date when it arrives to step into its own little world.
+        </p>
+      </div>
+
+      <div id="datesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: VALENTINE'S WEEK (FEB 7 TO FEB 14) -->
+  <section id="tab-valentine" class="tab-panel py-8 pb-24 px-4 sm:px-5 bg-gradient-to-b from-pink-50 via-rose-50/70 to-pink-100/60 min-h-[80vh] rounded-t-[2.5rem]">
+    <div class="max-w-5xl mx-auto space-y-12">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="inline-block px-4 py-1 rounded-full bg-pink-200/70 text-rose-700 text-[11px] font-semibold uppercase tracking-[0.22em] mb-3">
+          Valentine's Week • 7 Feb to 14 Feb
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-cocoa-950 mb-3">
+          Eight Days of Us
+        </h2>
+        <p class="text-cocoa-700 text-sm leading-relaxed">
+          Since I can't be in Hyderabad to hand you flowers or steal your hoodies this week, I put all eight days right here. Open one every morning, play with the puzzle, and keep our locket close.
+        </p>
+      </div>
+
+      <!-- 8 Days Grid -->
+      <div id="valentineDaysGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Heart Locket & Photo Upload Slots -->
+      <div class="rounded-3xl bg-white/80 backdrop-blur-md border border-pink-200 p-6 sm:p-10 shadow-xl shadow-rose-200/30">
+        <div class="text-center mb-7">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-rose-500 font-semibold mb-1">Keep This Close</p>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cocoa-950">Our Heart Locket</h3>
+          <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
+            Tap the locket to open it. Drop <span class="font-mono text-rose-600">piyush1.jpg</span> and <span class="font-mono text-rose-600">khushi.jpg</span> in your GitHub folder, or tap Upload below.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <button type="button" onclick="toggleLocket()" class="group focus:outline-none">
+            <div id="locketClosed" class="w-40 h-40 rounded-full bg-gradient-to-br from-rose-300 via-pink-400 to-rose-500 p-1.5 shadow-2xl shadow-rose-300/60 transition-transform duration-500 group-hover:scale-105 flex items-center justify-center">
+              <div class="w-full h-full rounded-full border-2 border-white/60 flex flex-col items-center justify-center text-white">
+                <span class="text-4xl mb-1">💗</span>
+                <span class="font-serif text-sm tracking-wide">P &amp; K</span>
+                <span class="text-[10px] uppercase tracking-widest opacity-90 mt-1">Tap to open</span>
+              </div>
+            </div>
+          </button>
+
+          <div id="locketOpen" class="hidden w-full max-w-xl mt-2">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5 bg-pink-50/90 border border-pink-200 rounded-3xl p-6 shadow-inner">
+              <!-- Left Photo: Piyush -->
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-white shadow-lg bg-pink-100">
+                  <img id="locketImgLeft" src="piyush1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/320x320/FCE7F3/BE123C?text=Piyush';" alt="Piyush" class="w-full h-full object-cover" />
+                </div>
+                <span class="font-serif text-sm font-semibold text-cocoa-900">Piyush</span>
+                <label class="cursor-pointer text-[11px] font-medium text-rose-600 bg-white border border-pink-200 rounded-full px-3 py-1 hover:bg-pink-100 transition-colors">
+                  Upload photo
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocketImg(event, 'locketImgLeft')" />
+                </label>
+              </div>
+
+              <div class="text-3xl text-rose-400">💕</div>
+
+              <!-- Right Photo: Khushi -->
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-white shadow-lg bg-pink-100">
+                  <img id="locketImgRight" src="khushi.jpg" onerror="this.onerror=null;this.src='https://placehold.co/320x320/FCE7F3/BE123C?text=Khushi';" alt="Khushi" class="w-full h-full object-cover" />
+                </div>
+                <span class="font-serif text-sm font-semibold text-cocoa-900">Khushi</span>
+                <label class="cursor-pointer text-[11px] font-medium text-rose-600 bg-white border border-pink-200 rounded-full px-3 py-1 hover:bg-pink-100 transition-colors">
+                  Upload photo
+                  <input type="file" accept="image/*" class="hidden" onchange="previewLocketImg(event, 'locketImgRight')" />
+                </label>
+              </div>
+            </div>
+            <div class="text-center mt-4">
+              <button type="button" onclick="toggleLocket()" class="text-xs text-rose-600 underline hover:text-rose-800">Close locket</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3x3 Sliding Photo Puzzle -->
+      <div class="rounded-3xl bg-white/80 backdrop-blur-md border border-pink-200 p-6 sm:p-10 shadow-xl shadow-rose-200/30">
+        <div class="text-center mb-6">
+          <p class="text-[11px] upperc
