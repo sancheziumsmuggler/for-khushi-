@@ -1,0 +1,693 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dearest Khushi — A Royal Summons</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              950: '#2A070D',
+              900: '#4A0D18',
+              800: '#721424',
+              700: '#9B1B30',
+              600: '#BA253D',
+              100: '#FBECEE',
+            },
+            parchment: '#FCF8F3',
+            gold: {
+              300: '#F3D999',
+              400: '#E2B857',
+              500: '#C99B38',
+            },
+            ink: '#2E1E1B',
+          },
+          fontFamily: {
+            script: ['Great Vibes', 'cursive'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(226, 184, 87, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(186, 37, 61, 0.30), transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(114, 20, 36, 0.35), transparent 65%),
+        linear-gradient(145deg, #210409 0%, #4A0D18 52%, #1B0307 100%);
+      color: #FCF8F3;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .stationery-card {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(243, 217, 153, 0.14), transparent 55%),
+        linear-gradient(180deg, #FFFDF9 0%, #F7EFE4 100%);
+      color: #2E1E1B;
+      border: 1.5px solid rgba(201, 155, 56, 0.62);
+      box-shadow:
+        0 38px 88px -18px rgba(0, 0, 0, 0.82),
+        0 0 0 7px rgba(252, 248, 243, 0.05),
+        inset 0 0 0 8px rgba(255, 253, 249, 0.92),
+        inset 0 0 0 9.5px rgba(201, 155, 56, 0.28);
+      position: relative;
+    }
+    .corner-flourish {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .corner-tl { top: 14px; left: 14px; }
+    .corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .corner-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+    .flip-card { perspective: 1000px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(135deg, #721424 0%, #4A0D18 100%);
+      color: #F3D999;
+      border: 1px solid rgba(226, 184, 87, 0.5);
+    }
+    .flip-back {
+      background: #FFFDF9;
+      color: #2E1E1B;
+      border: 1.5px solid rgba(201, 155, 56, 0.55);
+      transform: rotateY(180deg);
+    }
+    #scratchCanvas { touch-action: none; cursor: crosshair; border-radius: 12px; }
+    .stage-panel { display: none; animation: stageFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .stage-panel.active { display: block; }
+    @keyframes stageFade {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 12px 30px rgba(155, 27, 48, 0.5); }
+      50% { transform: scale(1.06); box-shadow: 0 16px 38px rgba(226, 184, 87, 0.45); }
+    }
+    .wax-seal { animation: sealPulse 2.6s ease-in-out infinite; }
+    #wheel { transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.18, 1); }
+    #celebrationCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+    @keyframes peekUp {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .origami-peek { animation: peekUp 3.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson-700 selection:text-white flex flex-col min-h-screen">
+
+  <canvas id="celebrationCanvas"></canvas>
+
+  <header class="w-full max-w-2xl mx-auto px-5 pt-6 pb-2 relative z-10">
+    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-gold-300/80 mb-2">
+      <span>Official Proposal Quest</span>
+      <div class="flex items-center gap-3">
+        <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-gold-300 text-[10px] tracking-wider uppercase transition-all cursor-pointer">
+          🔊 Sound On
+        </button>
+        <span id="stageLabel">Chapter 1 of 5</span>
+      </div>
+    </div>
+    <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-gold-400 via-crimson-600 to-gold-300 transition-all duration-700" style="width: 20%;"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-8 relative z-10">
+    <div class="w-full max-w-xl">
+
+      <!-- STAGE 1 -->
+      <section id="stage-1" class="stage-panel active">
+        <div class="stationery-card rounded-[2rem] p-8 sm:p-12 text-center relative overflow-hidden">
+          <svg class="corner-flourish corner-tl text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="corner-flourish corner-tr text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="corner-flourish corner-bl text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="corner-flourish corner-br text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-crimson-800/75 font-semibold mb-3">
+            Urgent Dispatch &bull; Khadakwasla to Hyderabad
+          </p>
+          <h1 class="font-script text-5xl sm:text-6xl text-crimson-900 mb-3">Dearest Khushi</h1>
+          <p class="font-serif italic text-base sm:text-lg text-ink/80 max-w-md mx-auto mb-5 leading-relaxed">
+            Because you have filed an official complaint that Cadet Piyush never proposed properly... first scratch the gold foil below, then break the seal.
+          </p>
+
+          <div class="relative w-full max-w-xs h-20 mx-auto mb-7 rounded-xl overflow-hidden border border-gold-500/50 bg-crimson-100/70 shadow-inner flex items-center justify-center">
+            <p class="font-serif italic text-xs sm:text-sm text-crimson-950 font-medium px-3 select-none">
+              "Okay fine, I should have asked you months ago. Forgive me? 🥺❤️"
+            </p>
+            <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full"></canvas>
+          </div>
+
+          <button onclick="goToStage(2)" type="button" aria-label="Break the royal seal"
+            class="wax-seal mx-auto w-28 h-28 rounded-full bg-gradient-to-br from-crimson-700 via-crimson-800 to-crimson-950 border-4 border-gold-400/70 text-gold-300 flex flex-col items-center justify-center cursor-pointer transition-transform active:scale-95">
+            <span class="font-script text-3xl leading-none">P&amp;K</span>
+            <span class="text-[9px] uppercase tracking-[0.22em] font-semibold mt-1 text-gold-300/90">Tap to Open</span>
+          </button>
+
+          <p class="text-xs text-ink/55 mt-7">
+            (Disclaimer: Zero marriage pressure yet—we're applying strictly for the <strong class="text-crimson-800">Official Girlfriend</strong> position today 😂)
+          </p>
+        </div>
+      </section>
+
+      <!-- STAGE 2 -->
+      <section id="stage-2" class="stage-panel">
+        <div class="stationery-card rounded-[2rem] p-7 sm:p-11">
+          <div class="text-center mb-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-100 text-crimson-800 text-[11px] font-semibold uppercase tracking-widest mb-2">Security Clearance</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-crimson-950">Are you truly Khushi?</h2>
+            <p class="text-xs sm:text-sm text-ink/70 mt-1">Answer 2 quick questions — and tap the 3 secret cards below!</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 mb-6">
+            <div class="flip-card" onclick="this.classList.toggle('flipped'); playChime('open');">
+              <div class="flip-inner">
+                <div class="flip-front"><span class="text-lg">⚡</span><span class="text-[10px] uppercase tracking-wider font-semibold mt-1">Tap me</span></div>
+                <div class="flip-back"><p class="text-[10px] leading-snug font-medium">My actual lucky charm for Physics full marks.</p></div>
+              </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped'); playChime('open');">
+              <div class="flip-inner">
+                <div class="flip-front"><span class="text-lg">📍</span><span class="text-[10px] uppercase tracking-wider font-semibold mt-1">Tap me</span></div>
+                <div class="flip-back"><p class="text-[10px] leading-snug font-medium">1,700 km apart &amp; still my favorite place.</p></div>
+              </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped'); playChime('open');">
+              <div class="flip-inner">
+                <div class="flip-front"><span class="text-lg">💃</span><span class="text-[10px] uppercase tracking-wider font-semibold mt-1">Tap me</span></div>
+                <div class="flip-back"><p class="text-[10px] leading-snug font-medium">Reserved: One dance at the NDA Ball.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div class="rounded-2xl border border-gold-500/30 bg-white/75 p-5">
+              <p class="font-serif text-base sm:text-lg font-semibold text-ink mb-3">1. Who is the absolute lucky charm responsible for Piyush getting full in Physics?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="answerQuiz(1, false, this)" class="px-4 py-2.5 rounded-xl border border-ink/15 bg-parchment text-sm hover:border-crimson-600 transition-all cursor-pointer">Newton's ghost</button>
+                <button type="button" onclick="answerQuiz(1, true, this)" class="px-4 py-2.5 rounded-xl border border-ink/15 bg-parchment text-sm hover:border-crimson-600 transition-all cursor-pointer">Obviously Khushi 😌</button>
+              </div>
+              <p id="q1-feedback" class="text-xs font-medium mt-2 min-h-[1rem] text-crimson-700"></p>
+            </div>
+            <div class="rounded-2xl border border-gold-500/30 bg-white/75 p-5">
+              <p class="font-serif text-base sm:text-lg font-semibold text-ink mb-3">2. When June 1 finally arrives, what is our first official duty?</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="answerQuiz(2, false, this)" class="px-4 py-2.5 rounded-xl border border-ink/15 bg-parchment text-sm hover:border-crimson-600 transition-all cursor-pointer">Solve 50 NEET MCQs</button>
+                <button type="button" onclick="answerQuiz(2, true, this)" class="px-4 py-2.5 rounded-xl border border-ink/15 bg-parchment text-sm hover:border-crimson-600 transition-all cursor-pointer">Hugs, cafes &amp; karaoke</button>
+              </div>
+              <p id="q2-feedback" class="text-xs font-medium mt-2 min-h-[1rem] text-crimson-700"></p>
+            </div>
+          </div>
+
+          <div class="mt-7 text-center">
+            <button id="quizNextBtn" type="button" onclick="goToStage(3)" disabled
+              class="px-8 py-3.5 rounded-full bg-crimson-800 text-parchment text-sm font-semibold shadow-lg opacity-40 cursor-not-allowed transition-all">
+              Continue to the Wheel &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3 -->
+      <section id="stage-3" class="stage-panel">
+        <div class="stationery-card rounded-[2rem] p-7 sm:p-11 text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-100 text-crimson-800 text-[11px] font-semibold uppercase tracking-widest mb-2">Totally Fair Wheel of Destiny</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-crimson-950 mb-1">Do you take me as your boyfriend, baby?</h2>
+          <p class="text-xs sm:text-sm text-ink/70 mb-5">Spin to decide your answer! (8 options, all totally unbiased.)</p>
+
+          <div class="mx-auto w-40 sm:w-44 rounded-2xl overflow-hidden border-2 border-gold-400/60 shadow-lg bg-white/80 mb-6">
+            <img src="IMG-20261225-WA0015.jpg" onerror="this.onerror=null;this.src='https://placehold.co/320x320/F8F0E5/9B1B30?text=Baby+Piyush';" alt="Little Piyush 16 years ago" class="w-full h-36 object-cover" />
+            <p class="text-[10px] font-medium text-crimson-900 py-1.5 bg-white/90">Applicant Exhibit A (16 yrs ago)</p>
+          </div>
+
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto mb-6">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-gold-500 drop-shadow-md"></div>
+            <div id="wheel" class="w-full h-full rounded-full shadow-2xl border-4 border-gold-400 overflow-hidden">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <path d="M100,100 L100,0 A100,100 0 0,1 170.7,29.3 Z" fill="#9B1B30" />
+                <path d="M100,100 L170.7,29.3 A100,100 0 0,1 200,100 Z" fill="#F2D5CD" />
+                <path d="M100,100 L200,100 A100,100 0 0,1 170.7,170.7 Z" fill="#721424" />
+                <path d="M100,100 L170.7,170.7 A100,100 0 0,1 100,200 Z" fill="#E8B9AF" />
+                <path d="M100,100 L100,200 A100,100 0 0,1 29.3,170.7 Z" fill="#9B1B30" />
+                <path d="M100,100 L29.3,170.7 A100,100 0 0,1 0,100 Z" fill="#F2D5CD" />
+                <path d="M100,100 L0,100 A100,100 0 0,1 29.3,29.3 Z" fill="#721424" />
+                <path d="M100,100 L29.3,29.3 A100,100 0 0,1 100,0 Z" fill="#E8B9AF" />
+                <text x="125" y="42" fill="#FCF8F3" font-size="6.8" font-weight="700" text-anchor="middle" transform="rotate(22.5 125 42)">YES, OBVIOUSLY</text>
+                <text x="158" y="75" fill="#4A0D18" font-size="6.6" font-weight="700" text-anchor="middle" transform="rotate(67.5 158 75)">NO IS OUT OF STOCK</text>
+                <text x="158" y="128" fill="#FCF8F3" font-size="6.6" font-weight="700" text-anchor="middle" transform="rotate(112.5 158 128)">YES (FREE HUGS)</text>
+                <text x="125" y="160" fill="#4A0D18" font-size="6.5" font-weight="700" text-anchor="middle" transform="rotate(157.5 125 160)">FINE, YOU WIN</text>
+                <text x="75" y="160" fill="#FCF8F3" font-size="6.6" font-weight="700" text-anchor="middle" transform="rotate(202.5 75 160)">ALREADY YOURS</text>
+                <text x="42" y="128" fill="#4A0D18" font-size="6.5" font-weight="700" text-anchor="middle" transform="rotate(247.5 42 128)">STUCK WITH ME</text>
+                <text x="42" y="75" fill="#FCF8F3" font-size="6.6" font-weight="700" text-anchor="middle" transform="rotate(292.5 42 75)">DOCTOR'S ORDERS</text>
+                <text x="75" y="42" fill="#4A0D18" font-size="6.6" font-weight="700" text-anchor="middle" transform="rotate(337.5 75 42)">100% SEALED</text>
+                <circle cx="100" cy="100" r="14" fill="#E2B857" stroke="#FCF8F3" stroke-width="3" />
+                <text x="100" y="104" fill="#4A0D18" font-size="11" text-anchor="middle">❤️</text>
+              </svg>
+            </div>
+          </div>
+
+          <p id="wheelResult" class="font-serif italic text-base sm:text-lg text-crimson-800 min-h-[1.75rem] mb-5"></p>
+          <div id="wheelJokeCard" class="hidden rounded-2xl border border-gold-400/50 bg-crimson-100/65 p-5 max-w-md mx-auto mb-5 space-y-2 shadow-inner">
+            <p class="font-serif text-lg font-semibold text-crimson-950">Ayyyy that's funny 🤣</p>
+            <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">Just jokes baby — that's literally me 16 years ago! You just said yes to that tiny dramatic kid with sunglasses on his head 😂</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="spinBtn" type="button" onclick="spinWheel()" class="px-8 py-3.5 rounded-full bg-crimson-800 text-parchment text-sm font-semibold shadow-lg hover:bg-crimson-700 active:scale-95 transition-all cursor-pointer">Spin the Wheel</button>
+            <button id="wheelNextBtn" type="button" onclick="goToStage(4)" class="hidden px-8 py-3.5 rounded-full bg-gold-500 text-crimson-950 text-sm font-semibold shadow-lg hover:bg-gold-400 active:scale-95 transition-all cursor-pointer">Continue to Origami Heart &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4 -->
+      <section id="stage-4" class="stage-panel">
+        <div class="stationery-card rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden">
+          <p class="font-script text-5xl sm:text-6xl text-crimson-900 mb-1">Dearest Khushi</p>
+          <p class="font-serif italic text-base sm:text-xl text-ink/85 mb-8">Thou art my truest compass; wilt thou be mine?</p>
+
+          <div class="relative w-56 h-48 mx-auto mb-8 flex items-center justify-center">
+            <div class="origami-peek absolute -top-3 w-36 bg-white border border-gold-400/60 rounded-lg shadow-lg py-3 px-2 z-10">
+              <p class="font-serif font-bold text-xs tracking-wider text-crimson-900 leading-snug">WILL YOU<br />BE MY<br />GIRLFRIEND?</p>
+            </div>
+            <svg viewBox="0 0 220 180" class="w-56 h-48 relative z-20 drop-shadow-xl">
+              <path d="M110,168 L18,76 C-2,52 12,18 46,18 C72,18 94,34 110,56 C126,34 148,18 174,18 C208,18 222,52 202,76 Z" fill="#9B1B30" />
+              <path d="M110,168 L18,76 L110,98 Z" fill="#7D1526" />
+              <path d="M110,168 L202,76 L110,98 Z" fill="#B5223B" />
+              <path d="M110,98 L18,76 L110,56 L202,76 Z" fill="#8C182B" opacity="0.55" />
+            </svg>
+          </div>
+
+          <p class="text-xs sm:text-sm text-ink/75 max-w-md mx-auto mb-6 leading-relaxed">
+            Yes, we're doing long distance between Khadakwasla and Hyderabad till June 1. Yes, you're fighting NEET and I'm fighting drills. Still, I want you officially as <strong class="text-crimson-800">my girl</strong>, my best friend, and my date to the <strong class="text-crimson-800">NDA Ball</strong>.
+          </p>
+
+          <div class="rounded-2xl border border-crimson-700/25 bg-crimson-100/55 p-5 max-w-md mx-auto mb-5 text-left space-y-2.5 shadow-inner">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-crimson-800 font-bold">From the bottom of my heart</p>
+            <p class="font-serif italic text-sm sm:text-base text-ink/90 leading-relaxed">
+              "I'm genuinely sorry I made you wait this long to hear it properly, Khushi. You stayed with me through the distance, the late-night calls, the physics stress, and the silence when my phone gets locked away. You never asked for much, just to feel chosen—and I want you to know without a single doubt that I choose you. Every single day, over everyone else, without hesitation."
+            </p>
+            <p class="text-xs text-crimson-900 font-semibold text-right">— Yours, always</p>
+          </div>
+
+          <div class="rounded-2xl border border-gold-500/40 bg-white/85 p-4 max-w-md mx-auto mb-5 text-left space-y-2">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-crimson-800 font-bold mb-1">Mini Terms &amp; Conditions (tap all 3)</p>
+            <label class="flex items-center gap-2.5 text-xs text-ink/85 cursor-pointer"><input type="checkbox" class="contract-chk accent-crimson-700 w-4 h-4 rounded" onchange="checkContract()" /><span>Zero "average" jokes allowed ever again.</span></label>
+            <label class="flex items-center gap-2.5 text-xs text-ink/85 cursor-pointer"><input type="checkbox" class="contract-chk accent-crimson-700 w-4 h-4 rounded" onchange="checkContract()" /><span>Mandatory cafe date, park walk &amp; karaoke on June 1.</span></label>
+            <label class="flex items-center gap-2.5 text-xs text-ink/85 cursor-pointer"><input type="checkbox" class="contract-chk accent-crimson-700 w-4 h-4 rounded" onchange="checkContract()" /><span>Unlimited hugs &amp; forehead kisses owed with interest.</span></label>
+            <p id="contractStatus" class="text-[11px] font-medium text-crimson-700 pt-1">Check all 3 to seal the deal ✨</p>
+          </div>
+
+          <div class="rounded-2xl border border-gold-500/35 bg-white/80 p-4 max-w-md mx-auto mb-6 text-left space-y-2">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-crimson-800 font-semibold">
+              <span>Cadet Love Meter</span>
+              <span id="loveMeterLabel">100% — Certified Whipped</span>
+            </div>
+            <input id="loveMeterSlider" type="range" min="50" max="200" value="100" oninput="updateLoveMeter(this.value)" class="w-full accent-crimson-700 cursor-pointer" />
+            <p id="proposalCountdown" class="text-[11px] text-ink/70 text-center">Counting down to June 1, 2027...</p>
+          </div>
+
+          <div class="relative flex flex-wrap items-center justify-center gap-4 min-h-[84px] pt-2">
+            <button id="finalYesBtn" type="button" onclick="acceptProposal()"
+              class="z-10 px-9 py-4 rounded-full bg-gradient-to-r from-crimson-800 to-crimson-600 text-parchment font-serif font-semibold text-lg shadow-xl shadow-crimson-900/30 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+              YES, ALWAYS! ❤️
+            </button>
+            <button id="shyNoBtn" type="button" onmouseenter="dodgeNo(event)" ontouchstart="dodgeNo(event)" onclick="dodgeNo(event)"
+              class="px-7 py-3.5 rounded-full border border-ink/20 bg-white/85 text-ink/75 text-sm font-medium cursor-pointer transition-all">No</button>
+          </div>
+          <p id="noRemark" class="text-xs font-medium text-crimson-700 min-h-[1.25rem] mt-2"></p>
+        </div>
+      </section>
+
+      <!-- STAGE 5 -->
+      <section id="stage-5" class="stage-panel">
+        <div class="stationery-card rounded-[2rem] p-8 sm:p-12 text-center">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-gold-300/40 border border-gold-500/40 text-crimson-900 text-xs font-bold uppercase tracking-widest mb-4">She Said Yes! &bull; Official Decree</span>
+          <h2 class="font-script text-5xl sm:text-7xl text-crimson-900 mb-2">She's Mine!</h2>
+          <p class="font-serif italic text-base sm:text-xl text-ink/85 mb-6">Thou art officially bidden to the NDA Ball with Cadet Piyush.</p>
+
+          <div class="rounded-2xl bg-crimson-950 text-parchment p-6 text-left max-w-lg mx-auto space-y-3 shadow-xl border border-gold-400/40">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-gold-300 font-semibold">Official NDA Ball Pass</p>
+            <p class="font-serif text-xl sm:text-2xl">Admit One: <span class="text-gold-300">Khushi</span></p>
+            <p class="text-xs sm:text-sm text-parchment/80 leading-relaxed">
+              Valid for unlimited slow dances, way too many photos, holding hands through Khadakwasla, and never letting anyone else call you "average" ever again.
+            </p>
+            <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-gold-300/90">
+              <span>Valid: June 1 Onwards</span>
+              <span>I love you, Piyush ❤️</span>
+            </div>
+          </div>
+
+          <p class="font-serif italic text-sm sm:text-base text-ink/85 max-w-md mx-auto mt-6 leading-relaxed">
+            "No matter how loud the drills get or how far Hyderabad feels, my heart is sitting right next to you. Thank you for being mine, babygirl. Now wipe those happy tears and smile for me."
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="launchConfetti()" class="px-7 py-3 rounded-full bg-crimson-800 text-parchment text-sm font-semibold hover:bg-crimson-700 transition-all cursor-pointer">Throw More Hearts &amp; Gold!</button>
+            <button type="button" onclick="copyYesProof()" class="px-6 py-3 rounded-full border border-crimson-800/30 bg-white/80 text-crimson-900 text-sm font-semibold hover:bg-white transition-all cursor-pointer">Copy Official Proof 📜</button>
+          </div>
+          <p id="copyToast" class="text-xs font-medium text-crimson-700 mt-3 min-h-[1rem]"></p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) btn.textContent = soundEnabled ? '🔊 Sound On' : '🔇 Sound Off';
+    }
+
+    function playChime(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = {
+          open: [523.25, 659.25],
+          correct: [587.33, 783.99, 987.77],
+          wrong: [260, 220],
+          spin: [440, 554.37, 659.25],
+          fanfare: [523.25, 659.25, 783.99, 1046.5]
+        }[type] || [523.25];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.38);
+        });
+      } catch (_) {}
+    }
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach((p) => {
+        p.classList.remove('active');
+        p.style.display = 'none';
+      });
+      const target = document.getElementById('stage-' + num);
+      if (target) {
+        target.classList.add('active');
+        target.style.display = 'block';
+      }
+      const bar = document.getElementById('progressBar');
+      const label = document.getElementById('stageLabel');
+      if (bar) bar.style.width = `${num * 20}%`;
+      if (label) label.textContent = `Chapter ${num} of 5`;
+      playChime('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initScratchCard() {
+      const sCanvas = document.getElementById('scratchCanvas');
+      if (!sCanvas) return;
+      const parent = sCanvas.parentElement;
+      const rect = parent ? parent.getBoundingClientRect() : { width: 320, height: 80 };
+      const w = Math.max(240, Math.round(rect.width || 320));
+      const h = Math.max(72, Math.round(rect.height || 80));
+      sCanvas.width = w;
+      sCanvas.height = h;
+      const sCtx = sCanvas.getContext('2d');
+      if (!sCtx) return;
+
+      sCtx.globalCompositeOperation = 'source-over';
+      const grad = sCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#D4AF37');
+      grad.addColorStop(0.5, '#F3D999');
+      grad.addColorStop(1, '#B8860B');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, w, h);
+      sCtx.fillStyle = '#4A0D18';
+      sCtx.font = '600 12px Inter, sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.textBaseline = 'middle';
+      sCtx.fillText('✨ SCRATCH HERE FOR A SECRET ✨', w / 2, h / 2);
+
+      let isScratching = false;
+      const scratchAt = (clientX, clientY) => {
+        const box = sCanvas.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        const x = (clientX - box.left) * (sCanvas.width / box.width);
+        const y = (clientY - box.top) * (sCanvas.height / box.height);
+        sCtx.globalCompositeOperation = 'destination-out';
+        sCtx.beginPath();
+        sCtx.arc(x, y, 26, 0, Math.PI * 2);
+        sCtx.fill();
+      };
+      sCanvas.onpointerdown = (e) => {
+        isScratching = true;
+        try { sCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        scratchAt(e.clientX, e.clientY);
+      };
+      sCanvas.onpointermove = (e) => {
+        if (!isScratching) return;
+        e.preventDefault();
+        scratchAt(e.clientX, e.clientY);
+      };
+      sCanvas.onpointerup = () => { isScratching = false; };
+      sCanvas.onpointercancel = () => { isScratching = false; };
+    }
+
+    const quizState = { 1: false, 2: false };
+    function answerQuiz(qNum, isCorrect, btn) {
+      const fb = document.getElementById(`q${qNum}-feedback`);
+      const nextBtn = document.getElementById('quizNextBtn');
+      if (isCorrect) {
+        quizState[qNum] = true;
+        playChime('correct');
+        if (fb) fb.textContent = qNum === 1 ? '100% correct. Still grateful for you ❤️' : 'Best plan ever. Saving a table for us 😌';
+        if (btn) btn.classList.add('border-crimson-700', 'bg-crimson-100', 'font-semibold');
+      } else {
+        playChime('wrong');
+        if (fb) fb.textContent = qNum === 1 ? 'Nope! Try again, lucky charm 😂' : 'Absolutely not on June 1! Pick the fun one!';
+      }
+      if (quizState[1] && quizState[2] && nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+      }
+    }
+
+    let currentRotation = 0;
+    const wheelLines = [
+      "The wheel says: NO IS OUT OF STOCK. Sorry, not sorry 😂",
+      "Diagnosis complete: DOCTOR'S ORDERS = Be my girlfriend 🩺❤️",
+      "Legally binding result: STUCK WITH ME (lifetime warranty included).",
+      "Plot twist: ALREADY YOURS — the wheel just confirmed it!",
+      "Unbelievable luck: YES (plus unlimited free hugs from June 1)!"
+    ];
+    function spinWheel() {
+      playChime('spin');
+      const wheel = document.getElementById('wheel');
+      const spinBtn = document.getElementById('spinBtn');
+      const nextBtn = document.getElementById('wheelNextBtn');
+      const result = document.getElementById('wheelResult');
+      const jokeCard = document.getElementById('wheelJokeCard');
+      currentRotation += 1440 + Math.floor(Math.random() * 360);
+      wheel.style.transform = `rotate(${currentRotation}deg)`;
+      spinBtn.disabled = true;
+      spinBtn.classList.add('opacity-60');
+      result.textContent = "Spinning the totally fair wheel...";
+      setTimeout(() => {
+        playChime('correct');
+        result.textContent = wheelLines[Math.floor(Math.random() * wheelLines.length)];
+        if (jokeCard) jokeCard.classList.remove('hidden');
+        spinBtn.disabled = false;
+        spinBtn.classList.remove('opacity-60');
+        spinBtn.textContent = "Spin Again (still yes lol)";
+        nextBtn.classList.remove('hidden');
+      }, 4250);
+    }
+
+    function checkContract() {
+      const checks = Array.from(document.querySelectorAll('.contract-chk'));
+      const done = checks.filter((c) => c.checked).length;
+      const status = document.getElementById('contractStatus');
+      const yesBtn = document.getElementById('finalYesBtn');
+      if (done === checks.length) {
+        if (status) status.textContent = 'All terms signed! Now press YES below ❤️';
+        if (yesBtn) yesBtn.classList.add('ring-4', 'ring-gold-400/70');
+        playChime('correct');
+      } else {
+        if (status) status.textContent = `${done}/${checks.length} signed — check all 3 to seal the deal ✨`;
+        if (yesBtn) yesBtn.classList.remove('ring-4', 'ring-gold-400/70');
+      }
+    }
+
+    function updateLoveMeter(val) {
+      const label = document.getElementById('loveMeterLabel');
+      const v = Number(val);
+      if (!label) return;
+      if (v < 90) label.textContent = `${v}% — Nice try, higher!`;
+      else if (v < 140) label.textContent = `${v}% — Certified Whipped`;
+      else label.textContent = `${v}% — Beyond NDA Limits ❤️`;
+    }
+
+    function updateProposalCountdown() {
+      const el = document.getElementById('proposalCountdown');
+      if (!el) return;
+      const target = new Date('2027-06-01T00:00:00+05:30').getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) { el.textContent = "June 1 is here — time to hug you!"; return; }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      el.textContent = `${days} days, ${hrs} hours until June 1, 2027 ✈️`;
+    }
+
+    const noRemarks = [
+      "Nice try babygirl, that button is broken!",
+      "Did you really think I'd let you click No? 😂",
+      "NDA drill reflexes activated—missed!",
+      "The Yes button is literally glowing right there!",
+      "Okay fine I'll keep dodging till June 1!"
+    ];
+    let noCount = 0;
+    function dodgeNo(e) {
+      if (e && e.cancelable) e.preventDefault();
+      playChime('wrong');
+      const btn = document.getElementById('shyNoBtn');
+      const x = (Math.random() - 0.5) * 180;
+      const y = (Math.random() - 0.5) * 90;
+      btn.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      document.getElementById('noRemark').textContent = noRemarks[noCount % noRemarks.length];
+      noCount++;
+    }
+
+    function acceptProposal() {
+      goToStage(5);
+      playChime('fanfare');
+      launchConfetti();
+    }
+
+    function copyYesProof() {
+      const text = "Official Decree: Khushi said YES to being Cadet Piyush's girlfriend & NDA Ball date! Valid June 1 onwards ❤️";
+      const toast = document.getElementById('copyToast');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (toast) toast.textContent = 'Copied! Send it straight to Piyush 📜❤️';
+        }).catch(() => {
+          if (toast) toast.textContent = 'Screenshot this pass and send it to Piyush! 📸';
+        });
+      } else if (toast) {
+        toast.textContent = 'Screenshot this pass and send it to Piyush! 📸';
+      }
+    }
+
+    const canvas = document.getElementById('celebrationCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const symbols = ['❤️', '✨', '🌹', '💛', '💕'];
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 200,
+          vy: 2.2 + Math.random() * 3.5,
+          vx: (Math.random() - 0.5) * 2.4,
+          size: 14 + Math.random() * 14,
+          symbol: symbols[i % symbols.length],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.08
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.font = `${p.size}px serif`;
+        ctx.fillText(p.symbol, 0, 0);
+        ctx.restore();
+      });
+      particles = particles.filter((p) => p.y < canvas.height + 40);
+      if (particles.length > 0) animId = requestAnimationFrame(animateConfetti);
+      else animId = null;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initScratchCard();
+      setTimeout(initScratchCard, 250);
+      updateProposalCountdown();
+      setInterval(updateProposalCountdown, 60000);
+    });
+  </script>
+</body>
+</html>
+```
+
+Paste that **one clean file** into **`proposal.html`** on GitHub, commit to `main`, wait 30 seconds, and hard-refresh `https://sancheziumsmuggler.github.io/for-khushi-/proposal.html`. Everything works cleanly now! 🫡❤️
+```
