@@ -1,0 +1,420 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dearest Khushi — A Royal Summons</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              950: '#2A070D',
+              900: '#4A0D18',
+              800: '#721424',
+              700: '#9B1B30',
+              600: '#BA253D',
+              100: '#FBECEE',
+            },
+            parchment: '#FCF8F3',
+            gold: {
+              300: '#F3D999',
+              400: '#E2B857',
+              500: '#C99B38',
+            },
+            ink: '#2E1E1B',
+          },
+          fontFamily: {
+            script: ['Great Vibes', 'cursive'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(226, 184, 87, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(186, 37, 61, 0.30), transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(114, 20, 36, 0.35), transparent 65%),
+        linear-gradient(145deg, #210409 0%, #4A0D18 52%, #1B0307 100%);
+      color: #FCF8F3;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Royal ivory stationery card with ornate letterpress gold border */
+    .stationery-card {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(243, 217, 153, 0.14), transparent 55%),
+        linear-gradient(180deg, #FFFDF9 0%, #F7EFE4 100%);
+      color: #2E1E1B;
+      border: 1.5px solid rgba(201, 155, 56, 0.62);
+      box-shadow:
+        0 38px 88px -18px rgba(0, 0, 0, 0.82),
+        0 0 0 7px rgba(252, 248, 243, 0.05),
+        inset 0 0 0 8px rgba(255, 253, 249, 0.92),
+        inset 0 0 0 9.5px rgba(201, 155, 56, 0.28);
+      position: relative;
+    }
+
+    /* Ornate Gold Corner Flourishes */
+    .corner-flourish {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .corner-tl { top: 14px; left: 14px; }
+    .corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .corner-br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+    /* 3D Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(135deg, #721424 0%, #4A0D18 100%);
+      color: #F3D999;
+      border: 1px solid rgba(226, 184, 87, 0.5);
+    }
+    .flip-back {
+      background: #FFFDF9;
+      color: #2E1E1B;
+      border: 1.5px solid rgba(201, 155, 56, 0.55);
+      transform: rotateY(180deg);
+    }
+
+    /* Gold Scratch-off Canvas */
+    #scratchCanvas {
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 12px;
+    }
+
+    /* Smooth stage transitions */
+    .stage-panel {
+      display: none;
+      animation: stageFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stage-panel.active {
+      display: block;
+    }
+    @keyframes stageFade {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Floating Wax Seal Pulse */
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 12px 30px rgba(155, 27, 48, 0.5); }
+      50% { transform: scale(1.06); box-shadow: 0 16px 38px rgba(226, 184, 87, 0.45); }
+    }
+    .wax-seal {
+      animation: sealPulse 2.6s ease-in-out infinite;
+    }
+
+    /* Spinning Wheel smooth ease */
+    #wheel {
+      transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.18, 1);
+    }
+
+    /* Confetti / Hearts Canvas */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Floating Origami Heart Note */
+    @keyframes peekUp {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .origami-peek {
+      animation: peekUp 3.4s ease-in-out infinite;
+    }
+
+    /* Ambient floating petals & sparkles */
+    @keyframes ambientDrift {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(110vh) translateX(30px) rotate(360deg); opacity: 0; }
+    }
+    .ambient-petal {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 1;
+      animation: ambientDrift linear infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson-700 selection:text-white flex flex-col min-h-screen">
+
+  <!-- Ambient Background Petals -->
+  <div id="ambientLayer" aria-hidden="true"></div>
+  <canvas id="celebrationCanvas"></canvas>
+
+  <!-- Subtle Progress Step Bar at Top with Sound Toggle -->
+  <header class="w-full max-w-2xl mx-auto px-5 pt-6 pb-2 relative z-10">
+    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-gold-300/80 mb-2">
+      <span>Official Proposal Quest</span>
+      <div class="flex items-center gap-3">
+        <button id="soundToggleBtn" type="button" onclick="toggleSound()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-gold-300 text-[10px] tracking-wider uppercase transition-all cursor-pointer">
+          🔊 Sound On
+        </button>
+        <span id="stageLabel">Chapter 1 of 5</span>
+      </div>
+    </div>
+    <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-gold-400 via-crimson-600 to-gold-300 transition-all duration-700" style="width: 20%;"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-8 relative z-10">
+    <div class="w-full max-w-xl">
+
+      <!-- ================================================================= -->
+      <!-- STAGE 1: ROYAL WAX-SEAL ENVELOPE                                  -->
+      <!-- ================================================================= -->
+      <section id="stage-1" class="stage-panel active">
+        <div class="stationery-card rounded-[2rem] p-8 sm:p-12 text-center relative overflow-hidden">
+          <!-- Ornate Corner Flourishes -->
+          <svg class="corner-flourish corner-tl text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="corner-flourish corner-tr text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="corner-flourish corner-bl text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="corner-flourish corner-br text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+
+          <p class="text-[11px] uppercase tracking-[0.28em] text-crimson-800/75 font-semibold mb-3">
+            Urgent Dispatch &bull; Khadakwasla to Hyderabad
+          </p>
+
+          <h1 class="font-script text-5xl sm:text-6xl text-crimson-900 mb-3">
+            Dearest Khushi
+          </h1>
+
+          <p class="font-serif italic text-base sm:text-lg text-ink/80 max-w-md mx-auto mb-5 leading-relaxed">
+            Because you have filed an official complaint that Cadet Piyush never proposed properly... first scratch the gold foil below, then break the seal.
+          </p>
+
+          <!-- NEW FEATURE 1: Interactive Gold Scratch-Off Secret Card -->
+          <div class="relative w-full max-w-xs h-20 mx-auto mb-7 rounded-xl overflow-hidden border border-gold-500/50 bg-crimson-100/70 shadow-inner flex items-center justify-center">
+            <p class="font-serif italic text-xs sm:text-sm text-crimson-950 font-medium px-3 select-none">
+              "Okay fine, I should have asked you months ago. Forgive me? 🥺❤️"
+            </p>
+            <canvas id="scratchCanvas" class="absolute inset-0 w-full h-full"></canvas>
+          </div>
+
+          <!-- Interactive Wax Seal Button -->
+          <button
+            onclick="goToStage(2)"
+            type="button"
+            aria-label="Break the royal seal"
+            class="wax-seal mx-auto w-28 h-28 rounded-full bg-gradient-to-br from-crimson-700 via-crimson-800 to-crimson-950 border-4 border-gold-400/70 text-gold-300 flex flex-col items-center justify-center cursor-pointer transition-transform active:scale-95"
+          >
+            <span class="font-script text-3xl leading-none">P&amp;K</span>
+            <span class="text-[9px] uppercase tracking-[0.22em] font-semibold mt-1 text-gold-300/90">Tap to Open</span>
+          </button>
+
+          <p class="text-xs text-ink/55 mt-7">
+            (Disclaimer: Zero marriage pressure yet—we're applying strictly for the <strong class="text-crimson-800">Official Girlfriend</strong> position today 😂)
+          </p>
+          <p id="sideJokeTicker" class="text-[11px] italic text-crimson-700/80 mt-3 min-h-[1rem] transition-opacity duration-300">
+            * Cadet Piyush is nervously waiting for you to break that seal.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- STAGE 2: FUNNY NDA & NEET COMPATIBILITY QUIZ                      -->
+      <!-- ================================================================= -->
+      <section id="stage-2" class="stage-panel">
+        <div class="stationery-card rounded-[2rem] p-7 sm:p-11">
+          <!-- Ornate Corner Flourishes -->
+          <svg class="corner-flourish corner-tl text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="corner-flourish corner-tr text-gold-500" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M6 12C6 8.7 8.7 6 12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+
+          <div class="text-center mb-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-100 text-crimson-800 text-[11px] font-semibold uppercase tracking-widest mb-2">
+              Security Clearance
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-crimson-950">
+              Are you truly Khushi?
+            </h2>
+            <p class="text-xs sm:text-sm text-ink/70 mt-1">
+              Answer 2 quick questions — and tap the 3 secret cards below!
+            </p>
+          </div>
+
+          <!-- NEW FEATURE 2: 3D Flip-Card Memory Vault -->
+          <div class="grid grid-cols-3 gap-2.5 mb-6">
+            <div class="flip-card" onclick="this.classList.toggle('flipped'); playChime('open');">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <span class="text-lg">⚡</span>
+                  <span class="text-[10px] uppercase tracking-wider font-semibold mt-1">Tap me</span>
+                </div>
+                <div class="flip-back">
+                  <p class="text-[10px] leading-snug font-medium">My actual lucky charm for Physics full marks.</p>
+                </div>
+              </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped'); playChime('open');">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <span class="text-lg">📍</span>
+                  <span class="text-[10px] uppercase tracking-wider font-semibold mt-1">Tap me</span>
+                </div>
+                <div class="flip-back">
+                  <p class="text-[10px] leading-snug font-medium">1,700 km apart &amp; still my favorite place.</p>
+                </div>
+              </div>
+            </div>
+            <div class="flip-card" onclick="this.classList.toggle('flipped'); playChime('open');">
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <span class="text-lg">💃</span>
+                  <span class="text-[10px] uppercase tracking-wider font-semibold mt-1">Tap me</span>
+                </div>
+                <div class="flip-back">
+                  <p class="text-[10px] leading-snug font-medium">Reserved: One dance at the NDA Ball.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <!-- Q1 -->
+            <div class="rounded-2xl border border-gold-500/30 bg-white/75 p-5">
+              <p class="font-serif text-base sm:text-lg font-semibold text-ink mb-3">
+                1. Who is the absolute lucky charm responsible for Piyush getting full in Physics?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="answerQuiz(1, false, this)" class="quiz-btn px-4 py-2.5 rounded-xl border border-ink/15 bg-parchment text-sm hover:border-crimson-600 transition-all cursor-pointer">
+                  Newton's ghost
+                </button>
+                <button type="button" onclick="answerQuiz(1, true, this)" class="quiz-btn px-4 py-2.5 rounded-xl border border-ink/15 bg-parchment text-sm hover:border-crimson-600 transition-all cursor-pointer">
+                  Obviously Khushi 😌
+                </button>
+              </div>
+              <p id="q1-feedback" class="text-xs font-medium mt-2 min-h-[1rem] text-crimson-700"></p>
+            </div>
+
+            <!-- Q2 -->
+            <div class="rounded-2xl border border-gold-500/30 bg-white/75 p-5">
+              <p class="font-serif text-base sm:text-lg font-semibold text-ink mb-3">
+                2. When June 1 finally arrives, what is our first official duty?
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="answerQuiz(2, false, this)" class="quiz-btn px-4 py-2.5 rounded-xl border border-ink/15 bg-parchment text-sm hover:border-crimson-600 transition-all cursor-pointer">
+                  Solve 50 NEET MCQs
+                </button>
+                <button type="button" onclick="answerQuiz(2, true, this)" class="quiz-btn px-4 py-2.5 rounded-xl border border-ink/15 bg-parchment text-sm hover:border-crimson-600 transition-all cursor-pointer">
+                  Hugs, cafes &amp; karaoke
+                </button>
+              </div>
+              <p id="q2-feedback" class="text-xs font-medium mt-2 min-h-[1rem] text-crimson-700"></p>
+            </div>
+          </div>
+
+          <div class="mt-7 text-center">
+            <button id="quizNextBtn" type="button" onclick="goToStage(3)" disabled
+              class="px-8 py-3.5 rounded-full bg-crimson-800 text-parchment text-sm font-semibold shadow-lg opacity-40 cursor-not-allowed transition-all">
+              Continue to the Wheel &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- STAGE 3: THE RIGGED "YES ONLY" SPINNING WHEEL                     -->
+      <!-- ================================================================= -->
+      <section id="stage-3" class="stage-panel">
+        <div class="stationery-card rounded-[2rem] p-7 sm:p-11 text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-100 text-crimson-800 text-[11px] font-semibold uppercase tracking-widest mb-2">
+            Totally Fair Wheel of Destiny
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-crimson-950 mb-1">
+            Do you take me as your boyfriend, baby?
+          </h2>
+          <p class="text-xs sm:text-sm text-ink/70 mb-5">
+            Spin to decide your answer! I made it completely fair... no pressure at all. (8 options, all totally unbiased.)
+          </p>
+
+          <!-- Childhood Photo Preview Above the Wheel -->
+          <div class="mx-auto w-40 sm:w-44 rounded-2xl overflow-hidden border-2 border-gold-400/60 shadow-lg bg-white/80 mb-6">
+            <img
+              id="childhoodWheelPhoto"
+              src="IMG-20261225-WA0015.jpg"
+              onerror="this.onerror=null;this.src='https://placehold.co/320x320/F8F0E5/9B1B30?text=Baby+Piyush';"
+              alt="Little Piyush 16 years ago"
+              class="w-full h-36 object-cover"
+            />
+            <p class="text-[10px] font-medium text-crimson-900 py-1.5 bg-white/90">
+              Applicant Exhibit A (16 yrs ago)
+            </p>
+          </div>
+
+          <!-- Wheel Container -->
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto mb-6">
+            <!-- Gold Pointer Triangle -->
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-gold-500 drop-shadow-md"></div>
+
+            <!-- SVG Wheel with 8 "Yes" wedges -->
+            <div id="wheel" class="w-full h-full rounded-full shadow-2xl border-4 border-gold-400 overflow-hidden">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <!-- 8 Wedges (45 deg each) -->
+                <path d="M100,100 L100,0 A100,100 0 0,1 170.7,29.3 Z" fill="#9B1B30" />
+                <path d="M100,100 L170.7,29.3 A100,100 0 0,1 200,100 Z" fill="#F2D5CD" />
+                <path d="M100,100 L200,100 A100,100 0 0,1 170.7,170.7 Z" fill="#721424" />
+                <path d="M100,100 L170.7,170.7 A100,100 0 0,1 100,200 Z" fill="#E8B9AF" />
+                <path d="M100,100 L100,200 A100,100 0 0,1 29.3,170.7 Z" fill="#9B1B30" />
+                <path d="M100,100 L29.3,170.7 A100,100 0 0,1 0,100 Z" fill="#F2D5CD" />
+                <path d="M100,100 L0,100 A100,100 0 0,1 29.3,29.3 Z" fill="#721424" />
+                <path d="M100,100 L29.3,29.3 A100,100 0 0,1 100,0 Z" fill="#E8B9AF" />
+
+                <!-- 8 Witty "Yes" Labels -->
+                <text x="125" y="42" fill="#FCF8F3" font-size="6.8" font-weight="700" text-anchor="middle" transform="rotate(22.5 125 42)">YES, OBVIOUSLY</text>
+                <text x="158" y="75" fill="#4A0D18" font-size="6.6" font-weight="700" text-anchor="middle" transform="rotate(67.5 158 75)">NO IS OUT OF STOCK</text>
+                <text x="158" y="128" fill="#FCF8F3" font-size="6.6" font-weight="700" text-anchor="middle" transform="rotate(112.5 158 128)">YES (FREE HUGS)</text>
+                <
