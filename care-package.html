@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Khushi — Until June 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cocoa: {
+              950: '#1D1411',
+              900: '#2A1D19',
+              800: '#3D2A24',
+              700: '#593F36',
+              500: '#8A675B',
+              200: '#E8DBD6',
+            },
+            blush: {
+              50: '#FDF7F5',
+              100: '#F9EBE7',
+              200: '#F2D5CD',
+              300: '#E6B2A6',
+              400: '#D68C7F',
+              500: '#C46D61',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDF7F5;
+      color: #2A1D19;
+      overflow-x: hidden;
+    }
+
+    .glass-warm {
+      background: rgba(255, 250, 248, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(196, 109, 97, 0.18);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: tabSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tab-panel.active-tab {
+      display: block;
+    }
+    @keyframes tabSlideIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatDown {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+    .festival-particle {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatDown linear infinite;
+    }
+
+    #festivalOverlay {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #festivalOverlay.hidden-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(30px) scale(0.98);
+    }
+    #festivalOverlay.show-overlay {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F9EBE7; }
+    ::-webkit-scrollbar-thumb { background: #D68C7F; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-cocoa-950">
+
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-blush-50/85 backdrop-blur-md border-b border-blush-200/60">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <button onclick="switchTab('reasons')" class="font-serif text-lg font-semibold text-cocoa-900 tracking-tight shrink-0">
+        P &amp; K <span class="text-blush-500">•</span>
+      </button>
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+        <button data-tab="reasons" onclick="switchTab('reasons')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-cocoa-900 text-blush-50 whitespace-nowrap">
+          13 Reasons
+        </button>
+        <button data-tab="study" onclick="switchTab('study')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-cocoa-700 hover:bg-blush-100 whitespace-nowrap">
+          Study
+        </button>
+        <button data-tab="openwhen" onclick="switchTab('openwhen')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-cocoa-700 hover:bg-blush-100 whitespace-nowrap">
+          Open When
+        </button>
+        <button data-tab="dates" onclick="switchTab('dates')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-cocoa-700 hover:bg-blush-100 whitespace-nowrap">
+          Dates
+        </button>
+        <button data-tab="valentine" onclick="switchTab('valentine')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-rose-600 bg-pink-100/80 hover:bg-pink-200/80 whitespace-nowrap">
+          Feb 7-14 💕
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="hero" class="relative pt-24 pb-8 px-5 overflow-hidden text-center">
+    <div class="absolute -top-24 -left-24 w-72 h-72 bg-blush-200/50 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-0 -right-24 w-72 h-72 bg-cocoa-200/60 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative z-10 max-w-2xl mx-auto">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-blush-500 font-semibold mb-2">
+        Khadakwasla &rarr; Hyderabad
+      </p>
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-cocoa-950 leading-tight mb-2">
+        Hey babygirl, <span class="italic text-blush-500">I'm right here.</span>
+      </h1>
+      <p class="text-cocoa-700 text-xs sm:text-sm max-w-lg mx-auto">
+        Switch tabs above to jump straight to what you need. Counting down till <strong class="text-cocoa-950">June 1</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- TAB 1: 13 REASONS -->
+  <section id="tab-reasons" class="tab-panel active-tab py-6 pb-20 px-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-blush-500 font-semibold mb-2">Part One</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-cocoa-950 mb-2">
+          13 Reasons I Love You
+        </h2>
+        <p class="text-cocoa-700 text-xs sm:text-sm">
+          Tap any card to read my note for you. (Videos sent on Insta!)
+        </p>
+      </div>
+      <div id="reasonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STUDY WITH ME -->
+  <section id="tab-study" class="tab-panel py-6 pb-20 px-5">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-blush-500 font-semibold mb-2">Part Two</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-cocoa-950 mb-2">
+          Study With Me
+        </h2>
+        <p class="text-cocoa-700 text-xs sm:text-sm">
+          Pick your timer mode, lock in, and play my voice notes whenever you need a boost.
+        </p>
+      </div>
+
+      <div class="glass-warm rounded-3xl p-6 sm:p-10 shadow-xl shadow-cocoa-900/5 mb-12">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+          <button id="modePomoBtn" onclick="switchStudyMode('pomodoro')" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cocoa-900 text-blush-50 shadow-sm">
+            Pomodoro
+          </button>
+          <button id="modeEndlessBtn" onclick="switchStudyMode('endless')" class="px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-blush-100 text-cocoa-800 hover:bg-blush-200">
+            Endless Timer
+          </button>
+        </div>
+
+        <div id="pomoPresets" class="flex items-center justify-center gap-2 mb-6">
+          <button onclick="setPomodoroMinutes(25)" class="pomo-preset px-4 py-1.5 rounded-full text-xs font-medium bg-blush-200 text-cocoa-950">25 min</button>
+          <button onclick="setPomodoroMinutes(50)" class="pomo-preset px-4 py-1.5 rounded-full text-xs font-medium bg-white/80 text-cocoa-700 hover:bg-blush-100">50 min</button>
+          <button onclick="setPomodoroMinutes(5)" class="pomo-preset px-4 py-1.5 rounded-full text-xs font-medium bg-white/80 text-cocoa-700 hover:bg-blush-100">5 min break</button>
+        </div>
+
+        <p id="timerModeLabel" class="text-center text-xs uppercase tracking-[0.2em] text-blush-500 font-semibold mb-2">
+          Focus Session
+        </p>
+
+        <div id="timerDisplay" class="font-serif text-6xl sm:text-7xl font-semibold text-cocoa-950 text-center tracking-tight tabular-nums my-4">
+          25:00
+        </div>
+        <p id="timerSubtext" class="text-center text-sm text-cocoa-700 mb-8">
+          No distractions, future doctor. I'm cheering for you.
+        </p>
+
+        <div class="flex items-center justify-center gap-3">
+          <button id="startPauseBtn" onclick="toggleTimer()" class="px-8 py-3.5 rounded-full bg-blush-500 text-white text-sm font-semibold shadow-md shadow-blush-500/25 hover:bg-blush-400 active:scale-95 transition-all">
+            Start
+          </button>
+          <button onclick="resetTimer()" class="px-6 py-3.5 rounded-full border border-cocoa-500/25 bg-white text-cocoa-800 text-sm font-medium hover:bg-blush-100 active:scale-95 transition-all">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center mb-6">
+        <h3 class="font-serif text-2xl font-semibold text-cocoa-950">Need me right now?</h3>
+        <p class="text-xs sm:text-sm text-cocoa-700 mt-1">Read the note that matches how your day feels.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div class="glass-warm rounded-2xl p-5 flex flex-col justify-between shadow-md shadow-cocoa-900/5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blush-200/80 text-cocoa-900 text-[11px] font-semibold mb-3">Read before you start</span>
+            <h4 class="font-serif text-lg font-semibold text-cocoa-950 mb-2">Lock In With Me</h4>
+            <p class="text-xs text-cocoa-800 leading-relaxed">Put the phone face down, take one deep breath, and open that chapter. Even though I'm in Khadakwasla, I'm grinding right beside you. Let's make ourselves proud today.</p>
+          </div>
+        </div>
+        <div class="glass-warm rounded-2xl p-5 flex flex-col justify-between shadow-md shadow-cocoa-900/5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cocoa-200 text-cocoa-900 text-[11px] font-semibold mb-3">Read when you're stressed</span>
+            <h4 class="font-serif text-lg font-semibold text-cocoa-950 mb-2">Breathe, My Love</h4>
+            <p class="text-xs text-cocoa-800 leading-relaxed">Drink some water right now. One tough mock test or one overwhelming day doesn't erase how brilliant you are. You've got this, future doctor, I'm always in your corner.</p>
+          </div>
+        </div>
+        <div class="glass-warm rounded-2xl p-5 flex flex-col justify-between shadow-md shadow-cocoa-900/5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blush-200/80 text-cocoa-900 text-[11px] font-semibold mb-3">Read after you finish</span>
+            <h4 class="font-serif text-lg font-semibold text-cocoa-950 mb-2">I'm So Proud of You</h4>
+            <p class="text-xs text-cocoa-800 leading-relaxed">You showed up today even when you were tired and missing me. That takes real guts. Rest up, smile a little, and save me all your stories for June 1.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-warm rounded-3xl p-6 sm:p-8 shadow-xl shadow-cocoa-900/5 space-y-6">
+        <div class="text-center">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-blush-500 font-semibold mb-1">Hear My Voice</p>
+          <h3 class="font-serif text-2xl font-semibold text-cocoa-950">3 One-Minute Voice Notes &amp; Our Songs</h3>
+          <p class="text-xs text-cocoa-700 mt-1">Upload <span class="font-mono text-cocoa-900">voice1.mp3</span>, <span class="font-mono text-cocoa-900">voice2.mp3</span>, <span class="font-mono text-cocoa-900">voice3.mp3</span> and <span class="font-mono text-cocoa-900">song1.mp3</span>, <span class="font-mono text-cocoa-900">song2.mp3</span> to GitHub beside this file.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white/85 border border-blush-200 p-4 space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blush-100 text-blush-500 text-[10px] font-semibold uppercase">Voice 01 • 1 min</span>
+            <h4 class="font-serif text-base font-semibold text-cocoa-950">Good Morning, Future Doctor</h4>
+            <audio id="voice1Audio" controls preload="metadata" class="w-full h-9">
+              <source src="voice1.mp3" type="audio/mpeg" />
+              <source src="voice1.m4a" type="audio/mp4" />
+            </audio>
+          </div>
+          <div class="rounded-2xl bg-white/85 border border-blush-200 p-4 space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blush-100 text-blush-500 text-[10px] font-semibold uppercase">Voice 02 • 1 min</span>
+            <h4 class="font-serif text-base font-semibold text-cocoa-950">When You Miss Me Bad</h4>
+            <audio id="voice2Audio" controls preload="metadata" class="w-full h-9">
+              <source src="voice2.mp3" type="audio/mpeg" />
+              <source src="voice2.m4a" type="audio/mp4" />
+            </audio>
+          </div>
+          <div class="rounded-2xl bg-white/85 border border-blush-200 p-4 space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blush-100 text-blush-500 text-[10px] font-semibold uppercase">Voice 03 • 1 min</span>
+            <h4 class="font-serif text-base font-semibold text-cocoa-950">I'm Proud of You &amp; June 1</h4>
+            <audio id="voice3Audio" controls preload="metadata" class="w-full h-9">
+              <source src="voice3.mp3" type="audio/mpeg" />
+              <source src="voice3.m4a" type="audio/mp4" />
+            </audio>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-blush-200/70">
+          <div class="rounded-2xl bg-blush-100/70 border border-blush-200 p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-sm font-semibold text-cocoa-950">🎵 Song 1: Soft Late-Night Track</span>
+              <span class="text-[10px] font-mono text-cocoa-700">song1.mp3</span>
+            </div>
+            <audio id="song1Audio" controls preload="metadata" class="w-full h-9">
+              <source src="song1.mp3" type="audio/mpeg" />
+              <source src="song1.m4a" type="audio/mp4" />
+            </audio>
+          </div>
+          <div class="rounded-2xl bg-blush-100/70 border border-blush-200 p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-sm font-semibold text-cocoa-950">🎵 Song 2: Study &amp; Miss Me Track</span>
+              <span class="text-[10px] font-mono text-cocoa-700">song2.mp3</span>
+            </div>
+            <audio id="song2Audio" controls preload="metadata" class="w-full h-9">
+              <source src="song2.mp3" type="audio/mpeg" />
+              <source src="song2.m4a" type="audio/mp4" />
+            </audio>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: OPEN WHEN -->
+  <section id="tab-openwhen" class="tab-panel py-6 pb-20 px-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-blush-500 font-semibold mb-2">Part Three</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-cocoa-950 mb-2">Open When...</h2>
+        <p class="text-cocoa-700 text-xs sm:text-sm">10 little letters for whenever you need me. Tap any envelope to read.</p>
+      </div>
+      <div id="openWhenGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SPECIAL DATES -->
+  <section id="tab-dates" class="tab-panel py-6 pb-20 px-5">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-blush-500 font-semibold mb-2">Part Four</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-cocoa-950 mb-2">Special Dates &amp; Festivals</h2>
+        <p class="text-cocoa-700 text-xs sm:text-sm">Every big day between now and June 1 has its own little world waiting for you.</p>
+      </div>
+      <div id="datesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: VALENTINE'S WEEK -->
+  <section id="tab-valentine" class="tab-panel py-6 pb-20 px-5 bg-gradient-to-b from-pink-50 via-rose-50/70 to-blush-50 rounded-t-[2.5rem]">
+    <div class="max-w-5xl mx-auto space-y-10">
+      <div class="text-center max-w-xl mx-auto">
+        <p class="text-xs uppercase tracking-[0.25em] text-rose-500 font-semibold mb-2">Valentine's Week &bull; Feb 7 to Feb 14</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-cocoa-950 mb-2">Eight Soft Days for You</h2>
+        <p class="text-cocoa-700 text-xs sm:text-sm">Open one every day of Valentine's Week, play with our locket, solve the puzzle, and tap for hugs whenever you miss me.</p>
+      </div>
+
+      <div id="valentineDaysGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div class="rounded-3xl bg-white/85 border border-pink-200 p-6 shadow-md shadow-rose-100/60 flex flex-col items-center justify-between text-center gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-rose-500 font-semibold mb-1">Keep Us Close</p>
+            <h3 class="font-serif text-xl font-semibold text-cocoa-950">Our Heart Locket</h3>
+            <p class="text-xs text-cocoa-700 mt-1">Tap the locket to open and close it.</p>
+          </div>
+          <button type="button" onclick="toggleLocket()" class="cursor-pointer transition-transform hover:scale-105 active:scale-95">
+            <div id="locketClosed" class="w-32 h-32 rounded-full bg-gradient-to-br from-rose-300 via-pink-300 to-rose-400 border-4 border-pink-100 shadow-lg flex flex-col items-center justify-center text-white">
+              <span class="text-4xl">💗</span>
+              <span class="text-[10px] font-semibold uppercase tracking-widest mt-1">Tap to open</span>
+            </div>
+            <div id="locketOpen" class="hidden flex items-center gap-2 bg-pink-100/90 border-2 border-rose-300 rounded-full p-2.5 shadow-inner">
+              <img id="locketImg1" src="piyush1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/160x160/FCE7F3/BE123C?text=Piyush';" alt="Piyush" class="w-24 h-24 rounded-full object-cover border-2 border-white shadow" />
+              <span class="text-rose-500 text-lg">❤️</span>
+              <img id="locketImg2" src="khushi.jpg" onerror="this.onerror=null;this.src='https://placehold.co/160x160/FCE7F3/BE123C?text=Khushi';" alt="Khushi" class="w-24 h-24 rounded-full object-cover border-2 border-white shadow" />
+            </div>
+          </button>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px]">
+            <label class="cursor-pointer px-3 py-1.5 rounded-full bg-pink-100 text-rose-700 font-medium hover:bg-pink-200 transition-colors">
+              <span>Swap Piyush</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocketImg(event, 'locketImg1')" />
+            </label>
+            <label class="cursor-pointer px-3 py-1.5 rounded-full bg-pink-100 text-rose-700 font-medium hover:bg-pink-200 transition-colors">
+              <span>Swap Khushi</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewLocketImg(event, 'locketImg2')" />
+            </label>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white/85 border border-pink-200 p-6 shadow-md shadow-rose-100/60 flex flex-col items-center text-center gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-rose-500 font-semibold mb-1">Mini Game</p>
+            <h3 class="font-serif text-xl font-semibold text-cocoa-950">Put Me Back Together</h3>
+            <p class="text-xs text-cocoa-700 mt-1">Slide the tiles next to the empty space.</p>
+          </div>
+          <div id="puzzleBoard" class="grid grid-cols-3 gap-1.5 w-52 h-52 sm:w-56 sm:h-56 p-2 rounded-2xl bg-pink-100/70 border border-pink-200"></div>
+          <p id="puzzleStatus" class="text-xs font-semibold text-rose-600 min-h-[1rem]"></p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onclick="shufflePuzzle()" class="px-4 py-1.5 rounded-full bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600 transition-colors cursor-pointer">Shuffle</button>
+            <label class="cursor-pointer px-4 py-1.5 rounded-full bg-pink-100 text-rose-700 text-xs font-semibold hover:bg-pink-200 transition-colors">
+              <span>Use another photo</span>
+              <input type="file" accept="image/*" class="hidden" onchange="changePuzzlePhoto(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-3xl bg-white/85 border border-pink-200 p-5 text-center shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-rose-500 mb-1">Virtual Hugs</p>
+          <p id="hugCountDisplay" class="font-serif text-4xl font-semibold text-cocoa-950 my-2">0</p>
+          <button type="button" onclick="addHug()" class="w-full py-2.5 rounded-full bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600 active:scale-95 transition-all cursor-pointer">Send a Hug 🫂</button>
+        </div>
+        <div class="rounded-3xl bg-white/85 border border-pink-200 p-5 text-center shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-rose-500 mb-1">June 1 Kiss Debt</p>
+          <p id="kissCountDisplay" class="font-serif text-4xl font-semibold text-cocoa-950 my-2">100</p>
+          <button type="button" onclick="addKiss()" class="w-full py-2.5 rounded-full bg-pink-500 text-white text-xs font-semibold hover:bg-pink-600 active:scale-95 transition-all cursor-pointer">Add a Kiss 💋</button>
+        </div>
+        <div class="rounded-3xl bg-white/85 border border-pink-200 p-5 text-center shadow-sm flex flex-col justify-between gap-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-rose-500">Tiny Note Jar</p>
+          <p id="jarNoteText" class="font-serif italic text-xs text-cocoa-800 min-h-[2.5rem] flex items-center justify-center">"Tap below for a soft reminder."</p>
+          <button type="button" onclick="pullJarNote()" class="w-full py-2.5 rounded-full bg-cocoa-900 text-blush-50 text-xs font-semibold hover:bg-cocoa-800 active:scale-95 transition-all cursor-pointer">Pull a Note 💌</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-cocoa-950 text-cocoa-200/70 py-10 px-5 text-center border-t border-cocoa-800">
+    <p class="font-serif italic text-blush-200 text-base mb-1">Counting down every single day till June 1.</p>
+    <p class="text-xs">Made with all my heart by Piyush &bull; Khadakwasla</p>
+  </footer>
+
+  <!-- VIDEO / REASON MODAL -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa-950/85 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-2xl bg-blush-50 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-blush-200">
+        <div>
+          <p id="videoModalNum" class="text-[11px] uppercase tracking-widest text-blush-500 font-semibold"></p>
+          <h3 id="videoModalTitle" class="font-serif text-xl font-semibold text-cocoa-950"></h3>
+        </div>
+        <button onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-blush-100 text-cocoa-900 flex items-center justify-center hover:bg-blush-200 text-lg font-bold">&times;</button>
+      </div>
+      <div id="videoModalBody" class="p-8 bg-blush-50 text-center flex flex-col items-center justify-center min-h-[200px]"></div>
+    </div>
+  </div>
+
+  <!-- FESTIVAL OVERLAY -->
+  <div id="festivalOverlay" class="fixed inset-0 z-50 hidden-overlay overflow-y-auto">
+    <div id="festivalInner" class="min-h-screen flex flex-col px-5 py-8 sm:py-12 relative">
+      <div id="festivalParticles" class="pointer-events-none"></div>
+      <div class="max-w-3xl w-full mx-auto relative z-10">
+        <button onclick="closeFestival()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium mb-6 backdrop-blur-md bg-white/20 border border-white/30 hover:bg-white/30 transition-all">
+          &larr; Back to dates
+        </button>
+        <div class="rounded-3xl overflow-hidden shadow-2xl mb-6 border border-white/25 h-44 sm:h-56 relative">
+          <img id="festivalBanner" src="" alt="Theme Banner" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-5 sm:p-7">
+            <div id="festivalBadge" class="inline-block self-start px-3.5 py-1 rounded-full text-[11px] uppercase tracking-[0.22em] font-semibold mb-2"></div>
+            <h2 id="festivalTitle" class="font-serif text-3xl sm:text-5xl font-semibold leading-tight text-white drop-shadow"></h2>
+          </div>
+        </div>
+        <p id="festivalSubtitle" class="text-base sm:text-lg opacity-90 mb-6 font-serif italic"></p>
+        <div id="festivalVideoBox" class="rounded-3xl p-6 sm:p-8 shadow-2xl mb-6 border border-white/20 bg-black/25 text-center"></div>
+        <div id="festivalLetterCard" class="rounded-3xl p-7 sm:p-10 shadow-2xl backdrop-blur-md">
+          <div id="festivalLetter" class="space-y-5 text-base sm:text-lg leading-relaxed font-normal"></div>
+          <p id="festivalSignoff" class="mt-8 font-serif italic text-xl"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN WHEN MODAL -->
+  <div id="openWhenModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa-950/80 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-lg bg-blush-50 rounded-3xl overflow-hidden shadow-2xl border border-blush-200">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-blush-200 bg-blush-100/70">
+        <div>
+          <p id="owModalTag" class="text-[11px] uppercase tracking-widest text-blush-500 font-semibold"></p>
+          <h3 id="owModalTitle" class="font-serif text-xl font-semibold text-cocoa-950"></h3>
+        </div>
+        <button onclick="closeOpenWhen()" class="w-9 h-9 rounded-full bg-white text-cocoa-900 flex items-center justify-center hover:bg-blush-200 text-lg font-bold">&times;</button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4 text-sm sm:text-base text-cocoa-800 leading-relaxed max-h-[70vh] overflow-y-auto" id="owModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    window.switchTab = function(tabName) {
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.remove("active-tab");
+        panel.style.display = "none";
+      });
+      const activePanel = document.getElementById("tab-" + tabName);
+      if (activePanel) {
+        activePanel.classList.add("active-tab");
+        activePanel.style.display = "block";
+      }
+      document.querySelectorAll(".nav-pill").forEach((pill) => {
+        const isActive = pill.getAttribute("data-tab") === tabName;
+        pill.className = isActive
+          ? "nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-cocoa-900 text-blush-50 whitespace-nowrap"
+          : "nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-cocoa-700 hover:bg-blush-100 whitespace-nowrap";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const reasons = [
+      { num: 1, title: "Your Laugh", note: "It literally fixes my entire mood in two seconds flat. Never stop laughing at my terrible jokes." },
+      { num: 2, title: "How Hard You Work", note: "Watching you fight NEET every single day makes me want to be a better, stronger man." },
+      { num: 3, title: "My Lucky Charm", note: "Still convinced I only got full marks in Physics because of you. You're magic." },
+      { num: 4, title: "Your Patience With Me", note: "Thank you for waiting through drills, family interruptions, and my phone getting locked away." },
+      { num: 5, title: "The Way You Care", note: "You notice the smallest things about me and check in even when you're exhausted." },
+      { num: 6, title: "Late-Night Talks", note: "Even 10 minutes on a call with you beats an entire week without talking." },
+      { num: 7, title: "Your Stubbornness", note: "You don't back down from anything, and honestly? It's one of my favorite things about you." },
+      { num: 8, title: "How You Feel Like Home", note: "1,700 km apart and you still feel closer to me than anyone else on earth." },
+      { num: 9, title: "Your Kind Heart", note: "You're going to be the warmest, most amazing doctor anyone could ever ask for." },
+      { num: 10, title: "Your Smile", note: "Save all your best smiles for June 1 because I'm making up for six months of missing them." },
+      { num: 11, title: "You Choose Me", note: "Out of everyone in the world, you chose this chaotic cadet. I'll never take that for granted." },
+      { num: 12, title: "Our Future Plans", note: "Karaoke, quiet parks, way too much cafe food, long walks. I'm counting down every hour." },
+      { num: 13, title: "Just Being You", note: "I love you for who you are on your best days and your worst days. Always, Khushi." }
+    ];
+
+    const specialDates = [
+      { dateOnly: "1 Jan", emoji: "✨", title: "Happy New Year 2027", subtitle: "First day of the year we finally close this distance.", themeBg: "linear-gradient(135deg, #120E1F 0%, #2C1B3D 50%, #4A2545 100%)", textColor: "#FDF7F5", badgeStyle: "background: rgba(255,215,130,0.2); color: #FFD782; border: 1px solid rgba(255,215,130,0.4);", cardStyle: "background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);", bannerUrl: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1000&q=80", particles: ["✨", "🥂", "💫", "⭐"], letter: ["Happy New Year, babygirl. I hate that I can't hold you when the clock hits twelve, but you are the very first person on my mind as 2027 starts.", "This is our year. The year you crush NEET, the year I finish Term 1, and the year we finally get to sit in a cafe together without a screen between us.", "Stay smiling, take care of yourself, and save me the biggest New Year hug for June 1."], signoff: "Forever yours, Piyush" },
+      { dateOnly: "14 Jan", emoji: "🪁", title: "Happy Makar Sankranti", subtitle: "Warm sunshine, high kites, and thinking of you.", themeBg: "linear-gradient(135deg, #2D1810 0%, #8C3B1A 55%, #D97724 100%)", textColor: "#FFF8F0", badgeStyle: "background: rgba(255,230,180,0.22); color: #FFE6B4; border: 1px solid rgba(255,230,180,0.45);", cardStyle: "background: rgba(0,0,0,0.24); border: 1px solid rgba(255,230,180,0.2);", bannerUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80", particles: ["🪁", "☀️", "✨", "🧡"], letter: ["Happy Makar Sankranti, my love! Eat way too many til-gul laddoos today and think of me while you do.", "Just like kites flying high in the sky, I hope all your hard work lifts you straight into your dream medical college this year.", "Sending you the warmest hug from Khadakwasla."], signoff: "Love you always, Piyush" },
+      { dateOnly: "26 Jan", emoji: "🇮🇳", title: "Happy Republic Day", subtitle: "From the academy with all my heart.", themeBg: "linear-gradient(135deg, #1B281E 0%, #1F3B2C 50%, #3E2C1E 100%)", textColor: "#FAF8F2", badgeStyle: "background: rgba(255,175,95,0.22); color: #FFD09B; border: 1px solid rgba(255,175,95,0.45);", cardStyle: "background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);", bannerUrl: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=1000&q=80", particles: ["🇮🇳", "✨", "🤍", "🧡"], letter: ["Happy Republic Day, baby! Being here at NDA makes today feel extra special, and I just wish you could be here to see how proud I feel.", "Thank you for standing behind me through this entire journey and giving me the strength to keep pushing every single day.", "Take a tiny study break today and breathe easy."], signoff: "Yours proudly, Piyush" },
+      { dateOnly: "22 Mar", emoji: "🎨", title: "Happy Holi!", subtitle: "Wish I could put the first color on your cheeks.", themeBg: "linear-gradient(135deg, #4A1259 0%, #B81D65 45%, #F06D2F 100%)", textColor: "#FFF9F5", badgeStyle: "background: rgba(255,255,255,0.24); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.45);", cardStyle: "background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);", bannerUrl: "https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?auto=format&fit=crop&w=1000&q=80", particles: ["🎨", "💜", "💗", "💛", "✨"], letter: ["Happy Holi, babygirl!! I am so sad I'm missing Holi with you this year, because you know I would have hunted you down first with gulal.", "Go play, laugh, eat gujiyas, and have the best day. You literally bring all the color into my life.", "Next Holi, you're not escaping me."], signoff: "Missing you in every color, Piyush" },
+      { dateOnly: "3 Apr", emoji: "🎂", title: "My Birthday", subtitle: "All I want for my birthday is you.", themeBg: "linear-gradient(135deg, #24171B 0%, #542B35 55%, #8F4A58 100%)", textColor: "#FDF4F6", badgeStyle: "background: rgba(246,184,198,0.24); color: #FFD9E2; border: 1px solid rgba(246,184,198,0.45);", cardStyle: "background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2);", bannerUrl: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1000&q=80", particles: ["🎂", "🎉", "💕", "✨"], letter: ["It's my birthday today! And honestly, even if we can't cut a cake together right now, just knowing you're mine is the best gift I could ever ask for.", "Eat a slice of cake on my behalf today, okay? Make a wish for us too.", "Less than two months left till June 1!"], signoff: "All my love, Piyush" },
+      { dateOnly: "25 Apr", emoji: "💌", title: "Late April Check-In", subtitle: "Almost at the finish line, my love.", themeBg: "linear-gradient(135deg, #1E2538 0%, #3E3A5E 55%, #7A5478 100%)", textColor: "#F9F5FA", badgeStyle: "background: rgba(255,255,255,0.2); color: #F5E6F5; border: 1px solid rgba(255,255,255,0.35);", cardStyle: "background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.2);", bannerUrl: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80", particles: ["💌", "🌸", "✨", "🤍"], letter: ["Hey babygirl, just checking in on you during the final stretch before May. You have been so strong for these past few months, and I hope you know how deeply I appreciate you.", "Don't panic over revision. Sleep well, eat well, and keep believing in yourself the way I believe in you.", "We're almost out of this long wait."], signoff: "So proud of you, Piyush" },
+      { dateOnly: "1 May", emoji: "🩺", title: "All the Best for NEET!", subtitle: "Go crush it, future doctor.", themeBg: "linear-gradient(135deg, #112A26 0%, #1F574D 55%, #3B8273 100%)", textColor: "#F2FBF9", badgeStyle: "background: rgba(167,243,208,0.22); color: #D1FAE5; border: 1px solid rgba(167,243,208,0.45);", cardStyle: "background: rgba(0,0,0,0.2); border: 1px solid rgba(167,243,208,0.22);", bannerUrl: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80", particles: ["🩺", "✨", "💚", "🌟"], letter: ["It's May!! All the months of late-night studying, tears, mock tests, and grit have brought you right here.", "Stay calm, trust your preparation, and remember that no matter what happens, I am already wildly proud of you.", "Now go kill it so we can celebrate properly in June."], signoff: "Your biggest cheerleader, Piyush" },
+      { dateOnly: "28 May", emoji: "✈️", title: "I'll Be Out Soon, Baby", subtitle: "Just a few more days till June 1.", themeBg: "linear-gradient(135deg, #2E151B 0%, #7A283B 50%, #C44D64 100%)", textColor: "#FFF5F7", badgeStyle: "background: rgba(255,220,228,0.24); color: #FFE4EA; border: 1px solid rgba(255,220,228,0.45);", cardStyle: "background: rgba(0,0,0,0.22); border: 1px solid rgba(255,220,228,0.25);", bannerUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80", particles: ["✈️", "❤️", "💕", "✨"], letter: ["WE DID IT!! Six whole months of distance and you waited for me like an absolute angel.", "Start getting excited because the moment Term 1 break starts, I am coming straight for you. Karaoke, quiet parks, cafes, long walks, and endless kisses.", "Pack your biggest smile. I'm coming home to you, babygirl."], signoff: "See you in days, Piyush" }
+    ];
+
+    const openWhenLetters = [
+      { tag: "Open When", emoji: "🥺", title: "You miss me", preview: "For the quiet moments when distance hits extra hard.", paragraphs: ["Hey babygirl, close your eyes for a second and imagine I'm right next to you, holding your hand and refusing to let go.", "I miss you too. Every morning during PT, every time we eat in the mess, every quiet minute before lights out, you are literally the first person my brain goes to.", "We're looking at the same moon tonight. Keep holding on, June 1 is closer than yesterday."] },
+      { tag: "Open When", emoji: "🩺", title: "NEET stress hits", preview: "When a chapter, mock score, or burnout feels too heavy.", paragraphs: ["Put the pen down right now and drink a glass of water. I'm serious.", "One bad mock test or one tiring day does not erase how smart and hardworking you are. You are allowed to breathe, you are allowed to take an hour off, and you are still going to do amazing.", "I'm so damn proud of you, not just for the future doctor you're becoming, but for the girl you already are."] },
+      { tag: "Open When", emoji: "😤", title: "You're mad at me", preview: "Or when I couldn't call and you feel left hanging.", paragraphs: ["Okay first, I'm sorry. I know it sucks when you just want to talk to me and I'm unreachable because of NDA rules or my phone being locked away.", "Please remember it is never because I don't want to talk to you. You are my favorite person to call in the entire world, and the second I get freedom to reach out, I always come straight to you.", "I love you even when you're grumpy at me. Especially then, honestly."] },
+      { tag: "Open When", emoji: "🌙", title: "You can't sleep", preview: "Late-night overthinking? Read this and rest.", paragraphs: ["Stop scrolling and put your phone brightness down, cutie.", "Whatever your brain is overthinking at 2 AM isn't worth losing sleep over. You're safe, you're loved, and tomorrow is a brand new day.", "Imagine me softly talking nonsense until you laugh and finally drift off. Goodnight my love, sweet dreams."] },
+      { tag: "Open When", emoji: "💭", title: "You feel lonely", preview: "When Hyderabad feels a little too quiet today.", paragraphs: ["You are never actually alone, baby. Even on the days we can't talk, I am still yours and you are still mine.", "Go sit near a window, put on your favorite song, and remember that there is a boy in Khadakwasla literally counting down the hours until he can hear you laugh again.", "I love you so much."] },
+      { tag: "Open When", emoji: "😭", title: "You had a really bad day", preview: "When everything just feels like too much at once.", paragraphs: ["Come here mentally and let me hug you for five solid minutes without asking you to explain anything.", "You don't have to be strong every single second. Cry if you need to, complain about everything, eat something you love, and let today end.", "Tomorrow is a reset, and I'm always right in your corner."] },
+      { tag: "Open When", emoji: "🤍", title: "You doubt yourself", preview: "A reminder of who you are through my eyes.", paragraphs: ["If I could lend you my eyes for just one minute, you would never doubt yourself again.", "You are brilliant, kind, stubborn in the best way, and ridiculously easy to love. Don't let a tough week convince you otherwise.", "My lucky charm is going to crush everything she touches."] },
+      { tag: "Open When", emoji: "🎉", title: "You're proud of yourself", preview: "Good mock score, finished chapter, or a tiny win!", paragraphs: ["YESSS BABYGIRL!! Look at you go!!", "I wish I could jump up and spin you around right now. Celebrate it properly, you earned every single bit of it.", "Save all the stories to tell me the moment we talk next."] },
+      { tag: "Open When", emoji: "📝", title: "It's exam day morning", preview: "Read this before you walk into your NEET hall.", paragraphs: ["Take three slow, deep breaths. You already did the hard work. Months of showing up when you were tired, stressed, and missing me.", "Walk in calm, trust your first instinct, and don't panic on any single question. I am literally praying for you and cheering louder than anyone.", "Go make yourself proud, future doctor."] },
+      { tag: "Open When", emoji: "✈️", title: "You're counting days to June 1", preview: "For when the 6-month wait feels endless.", paragraphs: ["Every single day you cross off is a day we never have to wait again.", "Think about our break: karaoke, quiet parks, way too much cafe food, long evening walks, and kissing until our breaths give up.", "We're almost there, love. Hold my hand in your heart till I'm right in front of you."] }
+    ];
+
+    const valentineDays = [
+      { date: "Feb 7", emoji: "🌹", title: "Rose Day", paragraphs: ["Happy Rose Day, babygirl. If I could hand you a real bouquet right now, it would be way too big for you to carry back home.", "Thank you for being the prettiest part of my entire life and waiting for me so patiently."] },
+      { date: "Feb 8", emoji: "💍", title: "Propose Day", paragraphs: ["Happy Propose Day, Khushi. I would still pick you in every single universe, every single timeline, even with 1,700 km between us.", "You're my girl, my lucky charm, and my favorite person on earth."] },
+      { date: "Feb 9", emoji: "🍫", title: "Chocolate Day", paragraphs: ["Happy Chocolate Day! Go buy your favorite chocolate today on my behalf and eat it slowly while taking a study break.", "In June I'm taking you to every dessert cafe you point at."] },
+      { date: "Feb 10", emoji: "🧸", title: "Teddy Day", paragraphs: ["Happy Teddy Day, cutie. Until I'm right in front of you in June, hug your pillow extra tight and pretend it's me refusing to let go.", "I promise I give way better hugs than any teddy bear."] },
+      { date: "Feb 11", emoji: "🤝", title: "Promise Day", paragraphs: ["Happy Promise Day, my love. I promise to keep communicating better, to never make you feel like your feelings don't matter, and to keep showing up for you even through the hardest weeks.", "No matter how far we are, you are always safe with me."] },
+      { date: "Feb 12", emoji: "🫂", title: "Hug Day", paragraphs: ["Happy Hug Day, baby. I cannot wait for that first real hug on June 1 where neither of us says a word for five whole minutes.", "Until then, keep tapping the Virtual Hug button below whenever you need one."] },
+      { date: "Feb 13", emoji: "💋", title: "Kiss Day", paragraphs: ["Happy Kiss Day, my love. Every single day apart is just adding interest to our June 1 kiss debt.", "You already know what's happening the moment we finally get a quiet moment alone."] },
+      { date: "Feb 14", emoji: "❤️", title: "Valentine's Day", paragraphs: ["Happy Valentine's Day, Khushi. This is our first one apart, and I know it sucks, but I am so grateful I get to call you mine.", "Thank you for your patience, your laugh, your love, and your heart. I love you more than words could ever fit on a screen."] }
+    ];
+
+    window.openVideoModal = function(item) {
+      document.getElementById("videoModalNum").textContent = "Reason " + String(item.num).padStart(2, "0");
+      document.getElementById("videoModalTitle").textContent = item.title;
+      document.getElementById("videoModalBody").innerHTML = `<p class="font-serif italic text-lg sm:text-xl text-cocoa-900 leading-relaxed max-w-md">"${item.note}"</p><p class="text-xs text-blush-500 mt-4 font-medium">Sent with 13 videos on Insta, and all my heart here ❤️</p>`;
+      const modal = document.getElementById("videoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+    window.closeVideoModal = function() {
+      const modal = document.getElementById("videoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.openOpenWhen = function(item) {
+      document.getElementById("owModalTag").textContent = item.emoji + " " + item.tag;
+      document.getElementById("owModalTitle").textContent = item.title;
+      document.getElementById("owModalBody").innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join("") + `<p class="pt-3 font-serif italic text-blush-500">Always yours, Piyush</p>`;
+      const modal = document.getElementById("openWhenModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+    window.closeOpenWhen = function() {
+      const modal = document.getElementById("openWhenModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.openFestival = function(item) {
+      const overlay = document.getElementById("festivalOverlay");
+      const inner = document.getElementById("festivalInner");
+      const banner = document.getElementById("festivalBanner");
+      const badge = document.getElementById("festivalBadge");
+      const title = document.getElementById("festivalTitle");
+      const subtitle = document.getElementById("festivalSubtitle");
+      const videoBox = document.getElementById("festivalVideoBox");
+      const letterCard = document.getElementById("festivalLetterCard");
+      const letter = document.getElementById("festivalLetter");
+      const signoff = document.getElementById("festivalSignoff");
+      const pWrap = document.getElementById("festivalParticles");
+
+      if (inner) { inner.style.background = item.themeBg; inner.style.color = item.textColor; }
+      if (banner) banner.src = item.bannerUrl || "";
+      if (badge) { badge.textContent = item.dateOnly; badge.setAttribute("style", item.badgeStyle || ""); }
+      if (title) title.textContent = item.title;
+      if (subtitle) subtitle.textContent = item.subtitle;
+      if (videoBox) videoBox.innerHTML = `<p class="font-serif italic text-base sm:text-lg opacity-95">${item.emoji} A little letter saved just for ${item.dateOnly}.</p>`;
+      if (letterCard) letterCard.setAttribute("style", item.cardStyle || "");
+      if (letter) letter.innerHTML = item.letter.map((p) => `<p>${p}</p>`).join("");
+      if (signoff) signoff.textContent = item.signoff || "";
+
+      if (pWrap) {
+        pWrap.innerHTML = "";
+        (item.particles || ["✨", "❤️"]).forEach((sym, idx) => {
+          const el = document.createElement("span");
+          el.className = "festival-particle text-2xl";
+          el.textContent = sym;
+          el.style.left = `${(idx * 23 + 8) % 92}%`;
+          el.style.animationDuration = `${6 + (idx % 4) * 1.8}s`;
+          el.style.animationDelay = `${idx * 0.7}s`;
+          pWrap.appendChild(el);
+        });
+      }
+      if (overlay) {
+        overlay.classList.remove("hidden-overlay");
+        overlay.classList.add("show-overlay");
+        overlay.scrollTop = 0;
+      }
+    };
+    window.closeFestival = function() {
+      const overlay = document.getElementById("festivalOverlay");
+      if (overlay) {
+        overlay.classList.add("hidden-overlay");
+        overlay.classList.remove("show-overlay");
+      }
+    };
+
+    const reasonsGrid = document.getElementById("reasonsGrid");
+    if (reasonsGrid) {
+      reasons.forEach((item) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => window.openVideoModal(item);
+        card.className = "glass-warm text-left rounded-3xl p-6 shadow-md shadow-cocoa-900/5 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between cursor-pointer";
+        card.innerHTML = `<div><span class="inline-block px-3 py-1 rounded-full bg-blush-100 text-blush-500 text-[11px] font-semibold mb-3">Reason ${String(item.num).padStart(2, "0")}</span><h3 class="font-serif text-xl font-semibold text-cocoa-950 mb-1 group-hover:text-blush-500 transition-colors">${item.title}</h3><p class="text-xs text-cocoa-700">Tap to read my note</p></div><div class="mt-5 flex items-center gap-2 text-xs font-semibold text-cocoa-900 group-hover:text-blush-500 transition-colors"><span class="w-8 h-8 rounded-full bg-cocoa-900 text-blush-50 flex items-center justify-center group-hover:bg-blush-500 transition-colors">💌</span><span>Open note</span></div>`;
+        reasonsGrid.appendChild(card);
+      });
+    }
+
+    const openWhenGrid = document.getElementById("openWhenGrid");
+    if (openWhenGrid) {
+      openWhenLetters.forEach((item) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => window.openOpenWhen(item);
+        card.className = "glass-warm text-left rounded-3xl p-6 shadow-md shadow-cocoa-900/5 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group cursor-pointer";
+        card.innerHTML = `<div class="text-3xl mb-3">${item.emoji}</div><p class="text-[11px] uppercase tracking-widest text-blush-500 font-semibold mb-1">${item.tag}</p><h3 class="font-serif text-xl font-semibold text-cocoa-950 mb-1.5 group-hover:text-blush-500 transition-colors">${item.title}</h3><p class="text-xs text-cocoa-700 leading-relaxed">${item.preview}</p>`;
+        openWhenGrid.appendChild(card);
+      });
+    }
+
+    const datesGrid = document.getElementById("datesGrid");
+    if (datesGrid) {
+      specialDates.forEach((item) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => window.openFestival(item);
+        card.className = "rounded-3xl p-6 text-center bg-cocoa-900/90 border border-blush-200/20 hover:border-blush-300/60 hover:-translate-y-1 transition-all duration-300 shadow-lg cursor-pointer";
+        card.innerHTML = `<div class="text-3xl mb-2">${item.emoji}</div><p class="font-serif text-2xl font-semibold text-blush-50">${item.dateOnly}</p><p class="text-[11px] uppercase tracking-widest text-blush-300/80 mt-2">Tap to open</p>`;
+        datesGrid.appendChild(card);
+      });
+    }
+
+    const vGrid = document.getElementById("valentineDaysGrid");
+    if (vGrid) {
+      valentineDays.forEach((d) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => window.openOpenWhen({ tag: d.date, emoji: d.emoji, title: d.title, paragraphs: d.paragraphs });
+        btn.className = "rounded-3xl bg-white/90 border border-pink-200 p-4 sm:p-5 text-center shadow-sm hover:-translate-y-1 hover:shadow-md hover:border-rose-300 transition-all cursor-pointer";
+        btn.innerHTML = `<div class="text-3xl mb-1.5">${d.emoji}</div><p class="text-[10px] uppercase tracking-widest text-rose-500 font-bold">${d.date}</p><h4 class="font-serif text-base sm:text-lg font-semibold text-cocoa-950 mt-0.5">${d.title}</h4>`;
+        vGrid.appendChild(btn);
+      });
+    }
+
+    let studyMode = "pomodoro", pomoSeconds = 25 * 60, endlessSeconds = 0, timerInterval = null, isRunning = false;
+    function formatClock(sec) { return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); }
+    function updateTimerUI() { const d = document.getElementById("timerDisplay"); if (d) d.textContent = formatClock(studyMode === "pomodoro" ? pomoSeconds : endlessSeconds); }
+    window.switchStudyMode = function(mode) {
+      studyMode = mode;
+      if (isRunning) window.toggleTimer();
+      document.getElementById("pomoPresets").style.display = mode === "pomodoro" ? "flex" : "none";
+      document.getElementById("timerModeLabel").textContent = mode === "pomodoro" ? "Focus Session" : "Endless Study Session";
+      updateTimerUI();
+    };
+    window.setPomodoroMinutes = function(mins) {
+      if (isRunning) window.toggleTimer();
+      pomoSeconds = mins * 60;
+      document.getElementById("timerModeLabel").textContent = mins === 5 ? "Short Break" : "Focus Session";
+      updateTimerUI();
+    };
+    window.toggleTimer = function() {
+      const btn = document.getElementById("startPauseBtn");
+      if (isRunning) { clearInterval(timerInterval); isRunning = false; if (btn) btn.textContent = "Start"; }
+      else {
+        isRunning = true; if (btn) btn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          if (studyMode === "pomodoro") {
+            if (pomoSeconds > 0) { pomoSeconds--; updateTimerUI(); }
+            else { clearInterval(timerInterval); isRunning = false; if (btn) btn.textContent = "Start"; }
+          } else { endlessSeconds++; updateTimerUI(); }
+        }, 1000);
+      }
+    };
+    window.resetTimer = function() { if (isRunning) window.toggleTimer(); if (studyMode === "pomodoro") pomoSeconds = 25 * 60; else endlessSeconds = 0; updateTimerUI(); };
+
+    window.toggleLocket = function() {
+      const closed = document.getElementById("locketClosed"), open = document.getElementById("locketOpen");
+      if (!closed || !open) return;
+      if (open.classList.contains("hidden")) { closed.classList.add("hidden"); open.classList.remove("hidden"); }
+      else { open.classList.add("hidden"); closed.classList.remove("hidden"); }
+    };
+    window.previewLocketImg = function(ev, targetId) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const img = document.getElementById(targetId);
+      if (img) img.src = URL.createObjectURL(file);
+    };
+
+    let puzzleImgUrl = "piyush2.jpg", puzzleState = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    function renderPuzzle() {
+      const board = document.getElementById("puzzleBoard");
+      if (!board) return;
+      board.innerHTML = "";
+      puzzleState.forEach((tile, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        if (tile === 8) btn.className = "rounded-xl bg-pink-50/70 border border-dashed border-pink-300";
+        else {
+          const row = Math.floor(tile / 3), col = tile % 3;
+          btn.className = "rounded-xl shadow-sm border border-white/80 cursor-pointer transition-transform active:scale-95 overflow-hidden bg-pink-200";
+          btn.style.backgroundImage = `url('${puzzleImgUrl}'), url('https://placehold.co/300x300/FCE7F3/BE123C?text=Piyush')`;
+          btn.style.backgroundSize = "300% 300%";
+          btn.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+          btn.onclick = () => moveTile(idx);
+        }
+        board.appendChild(btn);
+      });
+    }
+    function moveTile(idx) {
+      const emptyIdx = puzzleState.indexOf(8);
+      if (Math.abs(Math.floor(idx / 3) - Math.floor(emptyIdx / 3)) + Math.abs((idx % 3) - (emptyIdx % 3)) === 1) {
+        [puzzleState[idx], puzzleState[emptyIdx]] = [puzzleState[emptyIdx], puzzleState[idx]];
+        renderPuzzle();
+        const st = document.getElementById("puzzleStatus");
+        if (st) st.textContent = puzzleState.every((v, i) => v === i) ? "You put me back together! ❤️" : "";
+      }
+    }
+    window.shufflePuzzle = function() {
+      for (let i = 0; i < 60; i++) {
+        const e = puzzleState.indexOf(8), r = Math.floor(e / 3), c = e % 3, m = [];
+        if (r > 0) m.push(e - 3); if (r < 2) m.push(e + 3); if (c > 0) m.push(e - 1); if (c < 2) m.push(e + 1);
+        const pick = m[Math.floor(Math.random() * m.length)];
+        [puzzleState[e], puzzleState[pick]] = [puzzleState[pick], puzzleState[e]];
+      }
+      const st = document.getElementById("puzzleStatus"); if (st) st.textContent = "";
+      renderPuzzle();
+    };
+    window.changePuzzlePhoto = function(ev) { const f = ev.target.files && ev.target.files[0]; if (!f) return; puzzleImgUrl = URL.createObjectURL(f); window.shufflePuzzle(); };
+
+    let hugCount = 0, kissCount = 100, jarIdx = 0;
+    const jarNotes = ["You are the best part of every single day.", "Still obsessed with your laugh, honestly.", "Future doctor looking ridiculously pretty today.", "Drink some water and stretch your shoulders, cutie.", "June 1 is going to be the best day of our lives.", "Thank you for waiting for me so patiently."];
+    window.addHug = function() { hugCount++; document.getElementById("hugCountDisplay").textContent = hugCount; };
+    window.addKiss = function() { kissCount++; document.getElementById("kissCountDisplay").textContent = kissCount; };
+    window.pullJarNote = function() { document.getElementById("jarNoteText").textContent = `"${jarNotes[jarIdx % jarNotes.length]}"`; jarIdx++; };
+
+    window.shufflePuzzle();
+  </script>
+</body>
+</html>
